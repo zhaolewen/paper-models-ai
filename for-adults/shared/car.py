@@ -257,7 +257,7 @@ class Car:
         for colour, tag in ((True, "coloured"), (False, "to-colour-in")):
             path = here / f"{s.file}-{tag}.pdf"; c = canvas.Canvas(str(path), pagesize=(PW*mm, PH*mm)); c.setTitle(f"{s.title} ({tag})"); acc = s.accent if colour else "#000000"
             picture(c, s.items(every), (32, 20), 105, 72, 184, 112, colour, 9); picture(c, s.items(every), (148, 22), 205, 8, 84, 58, colour, 12)
-            text(c, 14, 188, s.title, 28, "Helvetica-Bold", acc); text(c, 14, 180, "1:18 paper car with turning wheels, for adults", 12); text(c, 14, 174.5, getattr(s, "inspired", ""), 8); y = 168
+            text(c, 14, 188, s.title, 28, "Helvetica-Bold", acc); text(c, 14, 180, "1:18 paper car with turning wheels, for adults", 12); text(c, 14, 174.5, getattr(s, "inspired", ""), 8); text(c, 287, 201, cover_line(here), 8, align="r"); y = 168
             def block(t, L):
                 nonlocal y; text(c, 14, y, t, 11, "Helvetica-Bold", acc); y -= 5.5
                 for l in L: y = para(c, 14, y, l, 88)-.8

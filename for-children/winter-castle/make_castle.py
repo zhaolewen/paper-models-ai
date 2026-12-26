@@ -5,8 +5,10 @@
 """Frostberry Castle: an original paper model on A4. Run: uv run make_castle.py
 All sizes are millimetres. The same face artwork is used for the flat nets and
 for the 3D picture, so the picture shows what the glued model looks like."""
-import math, random
+import math, random, sys
 from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from versions import cover_line
 import pymupdf
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
@@ -514,7 +516,7 @@ def guide(pen, total):
     c = pen.c
     c.setPageSize((297 * mm, 210 * mm))
     pen.text(14, 190, TITLE, 28, "Helvetica-Bold", rgb(ACCENT) if pen.colour else (0, 0, 0))
-    pen.text(14, 182, SUBTITLE, 12)
+    pen.text(14, 182, SUBTITLE, 12); c.setFont("Helvetica", 8); c.setFillGray(0); c.drawRightString(287 * mm, 201 * mm, cover_line(HERE))
     y = 170
     for i, (h, t) in enumerate(STEPS, 1):
         pen.text(14, y, f"{i}", 15, "Helvetica-Bold", rgb(ACCENT) if pen.colour else (0, 0, 0))

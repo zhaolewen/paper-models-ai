@@ -38,6 +38,16 @@ Before designing or changing a model, also read [LESSONS-LEARNED.md](LESSONS-LEA
 - Every model comes as a coloured PDF and a to-colour-in PDF, both for A4, plus PNG images of the pages. The scripts make the PNG images; git keeps only the small `cover.png` of each model.
 - Give a model a neutral name of its own, never the name of a real brand, product or character: in the title, file names, folders and drawings. If it is based on something real, say so in one line under the title: "Inspired by the ... Not made or approved by ..."
 
+## 6. Versions and design standards
+
+- `versions.py` holds the version, the design standard and the real builds of every model, and what each standard means. It writes [MODELS.md](MODELS.md). Never change MODELS.md by hand.
+- New model: add it to `versions.py` with version 1 and the newest standard.
+- Changed parts or building steps: raise the version by 1. Small fixes in words or colours don't count.
+- Before you raise the standard of a model, check it against all the rules up to that number. If it misses one, say what is missing.
+- New rules that matter for all models: add a new standard, and write down for every older model what it is missing.
+- After a real build: write down which version was built, and put the feedback in LESSONS-LEARNED.md.
+- Then run `python3 versions.py` and the script of the model. The cover shows the version and the standard.
+
 ## Checklist for a new model
 
 - [ ] Only paper, and string, toothpicks or modelling clay if really needed
@@ -47,3 +57,4 @@ Before designing or changing a model, also read [LESSONS-LEARNED.md](LESSONS-LEA
 - [ ] Every part drawn as many times as it is needed; each page printed once
 - [ ] Parts moved forward to fill gaps; no large blank spaces or nearly empty pages
 - [ ] Neutral name; "inspired by" line if the model is based on something real
+- [ ] Added to `versions.py`, and MODELS.md written again

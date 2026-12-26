@@ -336,7 +336,7 @@ def main():
         out = HERE / f"{FILE}-{tag}.pdf"; c = canvas.Canvas(str(out), pagesize=(PW*mm, PH*mm)); c.setTitle(f"{TITLE} ({tag})"); acc = TEAL if colour else "#000000"
         picture(c, items(every), (35, 24), 105, 57, 184, 118, colour, 9)
         picture(c, items(every), (.01, 89.9), 226, 8, 62, 43, colour, 14)
-        text(c, 14, 188, TITLE, 28, "Helvetica-Bold", acc); text(c, 14, 180, SUB, 12); text(c, 14, 174.5, INSPIRED, 8)
+        text(c, 14, 188, TITLE, 28, "Helvetica-Bold", acc); text(c, 14, 180, SUB, 12); text(c, 14, 174.5, INSPIRED, 8); text(c, 287, 201, cover_line(HERE), 8, align="r")
         y = 168
         def head(t):
             nonlocal y; text(c, 14, y, t, 11, "Helvetica-Bold", acc); y -= 5.5

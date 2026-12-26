@@ -1,7 +1,10 @@
 """Toolkit for detailed paper models: unfold 3D shapes into flat parts, project
 markings onto them, pack them on A4 and draw 3D pictures from the same shapes.
 Axes: x to the back, y to the right-hand side of the pilot, z up. Millimetres."""
-import math, io
+import math, io, sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from versions import cover_line
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import Polygon, LineString, box, MultiPolygon

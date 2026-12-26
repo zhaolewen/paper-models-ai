@@ -294,7 +294,7 @@ def main():
         acc = NAVY if colour else "#000000"
         picture(c, items(every + STAND), (35, 24), 112, 62, 178, 118, colour, 9)
         text(c, 14, 188, TITLE, 28, "Helvetica-Bold", acc)
-        text(c, 14, 180, "1:50 paper model with moving wings, for adults", 12); text(c, 14, 174.5, "Inspired by the Grumman F-14 Tomcat. Not made or approved by its maker.", 8)
+        text(c, 14, 180, "1:50 paper model with moving wings, for adults", 12); text(c, 14, 174.5, "Inspired by the Grumman F-14 Tomcat. Not made or approved by its maker.", 8); text(c, 287, 201, cover_line(HERE), 8, align="r")
         text(c, 201, 58, "Wings forward (20 degrees)", 8, align="c")
         picture(c, items(every, 48), (35, 50), 212, 12, 76, 46, colour, 14); text(c, 250, 8.5, "Wings swept (68 degrees)", 8, align="c")
         y = 168; text(c, 14, y, "Size", 11, "Helvetica-Bold", acc); y -= 5.5

@@ -8,7 +8,7 @@ Paper models to print on A4, cut out, fold and glue. Each one comes as a coloure
 - Print every page once: every part is drawn as many times as you need it.
 - The first page of each model names the paper to use and anything else you need. Some models use string, toothpicks or modelling clay.
 
-These models were designed with the help of AI (Claude). Many have not been test-built yet. [LESSONS-LEARNED.md](LESSONS-LEARNED.md) says what was learned from real builds and what still needs checking.
+These models were designed with the help of AI (Claude). Many have not been test-built yet. [LESSONS-LEARNED.md](LESSONS-LEARNED.md) says what was learned from real builds and what still needs checking. [MODELS.md](MODELS.md) shows the version of each model, which design rules it follows and whether it has really been built.
 
 ## For children
 
