@@ -36,6 +36,8 @@ These models were designed with the help of AI (Claude). Many have not been test
 | <img src="for-adults/road-bike/cover.png" width="260" alt="Road Bike"> | **Road Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/road-bike/road-bike-coloured.pdf) · [to colour in](for-adults/road-bike/road-bike-to-colour-in.pdf) |
 | <img src="for-adults/triathlon-bike/cover.png" width="260" alt="Triathlon Bike"> | **Triathlon Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/triathlon-bike/triathlon-bike-coloured.pdf) · [to colour in](for-adults/triathlon-bike/triathlon-bike-to-colour-in.pdf) |
 | <img src="for-adults/ladder-truck/cover.png" width="260" alt="Ladder Truck"> | **Ladder Truck**<br>the ladder turns, lifts and slides out, the wheels roll | [coloured](for-adults/ladder-truck/ladder-truck-coloured.pdf) · [to colour in](for-adults/ladder-truck/ladder-truck-to-colour-in.pdf) |
+| <img src="for-adults/red-supercar/cover.png" width="260" alt="Red Supercar"> | **Red Supercar**, inspired by the Ferrari F40<br>the wheels turn | [coloured](for-adults/red-supercar/red-supercar-coloured.pdf) · [to colour in](for-adults/red-supercar/red-supercar-to-colour-in.pdf) |
+| <img src="for-adults/yellow-supercar/cover.png" width="260" alt="Yellow Supercar"> | **Yellow Supercar**, inspired by the Lamborghini Gallardo<br>the wheels turn | [coloured](for-adults/yellow-supercar/yellow-supercar-coloured.pdf) · [to colour in](for-adults/yellow-supercar/yellow-supercar-to-colour-in.pdf) |
 | <img src="for-adults/attack-helicopter/cover.png" width="260" alt="Attack Helicopter"> | **Attack Helicopter**, inspired by the Boeing AH-64 Apache<br>moving parts | [coloured](for-adults/attack-helicopter/attack-helicopter-coloured.pdf) · [to colour in](for-adults/attack-helicopter/attack-helicopter-to-colour-in.pdf) |
 | <img src="for-adults/deep-sea-robot/cover.png" width="260" alt="Nauta, deep-sea robot"> | **Nauta, deep-sea robot**<br>moving joints | [coloured](for-adults/deep-sea-robot/deep-sea-robot-coloured.pdf) · [to colour in](for-adults/deep-sea-robot/deep-sea-robot-to-colour-in.pdf) |
 | <img src="for-adults/swing-wing-jet/cover.png" width="260" alt="Swing-Wing Jet"> | **Swing-Wing Jet**, inspired by the Grumman F-14 Tomcat<br>display model | [coloured](for-adults/swing-wing-jet/swing-wing-jet-coloured.pdf) · [to colour in](for-adults/swing-wing-jet/swing-wing-jet-to-colour-in.pdf) |
@@ -62,4 +64,4 @@ Everything here, models and scripts, is under [CC BY-NC-SA 4.0](LICENSE): you ma
 
 Credit: "Paper models by zhaolewen", with a link to this page.
 
-Some models are inspired by real aircraft. Their names appear only to say so. This project is not connected with, or approved by, their makers.
+Some models are inspired by real aircraft and cars. Their names appear only to say so. This project is not connected with, or approved by, their makers.
