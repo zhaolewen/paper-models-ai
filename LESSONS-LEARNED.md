@@ -1,0 +1,171 @@
+# Feedback and lessons learned
+
+What we learned from really building the models. Add a new entry at the top of the build log after each build, and move what is useful for other models into the general lessons.
+
+## General lessons
+
+Use these when designing any new model.
+
+**Body and tubes**
+- Round bodies are rolled, not folded. Don't print long fold lines round a tube.
+- Use a few long tubes instead of many short bands. Every joint is work.
+- Don't join soft tubes with rows of small flaps only. Put a paper ring (a joiner) inside: it makes the edge firm, and the next tube slides over it.
+- Inside supports must have the shape the body really gets. A ring with corners doesn't fit a rolled body.
+- Print a mark on both sides of each joint, so that it is clear how the parts line up.
+
+**Wings and tails**
+- Draw the exact place of every part that is glued on, with its name. Nobody should have to place a wing by feeling.
+- Wings need a structure of their own that goes through the body. Gluing them to a soft body is not enough.
+- A fin or other upright part must go into the body and be fixed inside. Flaps on the surface are not enough.
+- Flat parts such as tails need extra layers inside, especially with thin paper.
+
+**Models that glide** (from calculation, not yet tested)
+- Bigger is not automatically better. With the same paper, a bigger plane is heavier in step with its wing area, so it flies about as fast, but it is floppier and needs more structure.
+- A small plane can use lighter paper and needs less structure, but small building errors matter more.
+- Choose the paper with the size: about 80 g for 35 cm, 100 g for a 40 cm jet, 120 g for 60 cm.
+- Calculate the balance point and the clay for every model, and always print the balance test.
+
+**Cars** (from design, not yet tested)
+- Let the inner wheel walls hold the axle tubes, so that the axles sit in the right place by themselves.
+- Paper axles: a tube rolled round a pencil, turning in a glued square tube. No glue between them. The square tube also keeps the wheels away from the body.
+- Hollow wheels: make the wheel as an open cup, fold the flaps of the axle open inside it, and glue the outer face on last. It locks the flaps.
+- Frames inside a body get feet that go through slots in the floor and are glued underneath. Then nothing is glued blind.
+- A rear wing rests on the inner layers of the fins. The flaps of the wing go between the two layers.
+- Mirrors and other small parts: a hole with flaps that open behind it, not flaps on the surface.
+- Close the body from below, with the last glue flaps under the floor and in the wheel openings, where a finger can press them.
+
+**Moving joints**
+- A tube glued only at the edge of a hole, or a cap glued only on the end of a tube, falls off (learned from building Pip). Give the tube flaps on its ends that fold open like a flower, and glue those.
+- Make a tube a few mm longer than the parts on it, so that the glue of the cap can't reach the part that must turn.
+- Every hole needs a clear purpose. Say in the steps which parts are glued and which must turn.
+- Never glue the part that must turn.
+
+From design, not yet tested:
+- Use one kind of tube for all joints, rolled round a pencil. It is easier than thin pegs, and one hole size fits everywhere.
+- A joint that must hold a pose gets a smaller hole with six snips: the little tongues press on the tube. A part that must spin gets a plain hole.
+- Lock a mast or spine between two parts: fold its flaps open under one part and glue the next part over them.
+- Put modelling clay in the feet of a figure that has to stand.
+- Sliding parts, such as a ladder: a tube in a tube with 1.5 mm of space, and a folded stop on each part so that they can't come apart. The two stops together must be clearly thicker than the gap, and each one alone clearly thinner. A toothpick through holes holds the length and the height.
+- Simple rolling wheels: an axle tube that turns freely in the body, with the wheels glued on its open flaps.
+- For elbows and knees: a narrow fork inside a wide fork, both with double ears. Put the pivot near the side that closes, so that it can bend past 90 degrees.
+- Print the rolling direction and the length on every peg.
+- Test the movement in the computer: turn every joint and check that no parts run into each other.
+
+**Bikes** (from design, not yet tested)
+- Make the frame as two side plates with bands between them, not as separate tubes glued end to end.
+- Glue the wheel to its axle tube and let the tube turn in the frame. The holes are far apart there, so the wheel wobbles less than on a fixed axle.
+- Check the steering at large angles: the corners of the fork can hit the down tube.
+- The point of balance must lie well inside the part that carries the bike.
+
+**Closing the model**
+- Plan how the last part is closed. If you can't reach inside any more, make it a plug that slides in.
+- No sticky tape. If a joint seems to need tape, the joint must be designed better.
+
+**Using the pages**
+- Long bent shapes with their bands attached waste a lot of paper. Draw the faces and the bands as separate parts.
+- Small parts can lie inside the windows of big parts.
+
+**Paper**
+- Think about what happens if someone prints on 80 g paper, and say what will be different.
+- Strong parts can be made by folding printing paper into many layers and gluing them.
+
+## Build log
+
+### Road Bike and Triathlon Bike, first versions (designed 2026-12-26, not built yet)
+
+Things to check in the first build:
+- Do the wheels run straight between the legs of the fork and the stays, with only a few millimetres of space?
+- Is the hollow frame stiff, and are the narrow bands of the stays (4.5 mm) still pleasant to make?
+- Can the flaps of the steerer be folded open under the fork crown? There is little room.
+- Does the bike stand safely on its stand, and how much clay does the base need?
+- Triathlon Bike: do the aero bars stay firmly in their block?
+
+### Fire Engine, Police Car, Ambulance and Ladder Truck, first versions (designed 2026-12-26, not built yet)
+
+Things to check in the first build:
+- Do the wheels run straight when they are glued on the open flaps, and are double wheels strong enough for children?
+- Ladder Truck: does the inner ladder slide easily, and do the two stops really catch?
+- Ladder Truck: do the toothpicks hold the ladder at 60 degrees and fully out, and how much clay is needed so that it doesn't tip over?
+
+### Nauta, Zip the Helicopter and Attack Helicopter, first versions (designed 2026-12-26, not built yet)
+
+Nauta is an original robot. It uses the lessons from Pip and replaces the thin pegs and double forks of the first adult robot.
+
+Things to check in the first build:
+- Nauta: do the holes with snips hold an arm up, and do they wear out? Does it stand well with clay in the boots?
+- Nauta: can the flaps be folded open inside the helmet?
+- Zip and Attack Helicopter: do the rotors turn freely, and do the blades stay straight?
+- Attack Helicopter: does the 5 mm axle of the tail rotor work, with its small flaps? Are the pylons and wheels pleasant to make on 160 g paper?
+
+### Pip the Robot, first version (built, feedback 2026-12-26)
+
+| What happened | What we changed in version 2 |
+|---|---|
+| Nothing really fixed the two tubes that hold the head, legs and arms, so they fell off easily. | Both tubes have flaps on their ends that fold open like a flower and lock them in place. |
+| It was not clear how the neck tube connects to the legs, and why there is a hole in the bottom of the body. | A new hips part. The tube goes through the hips and is glued under them, and the legs are glued over its flaps. |
+| The idea that the body can turn separately from the legs was liked. | The body now turns on the hips. The same tube goes up into the head and holds everything together. |
+| The end caps of the arms were hard to fix. | The caps are bigger and are glued on the open flaps. |
+| The arm tube was too short, so the cap stuck to the arm. | The tube leaves about 2 mm of space on each side. |
+
+Version 2 has not been built yet. Things to check in the next build:
+- Do the flaps fold open easily on 160 g paper, and are they strong enough?
+- Is there enough room to fold the flaps open inside the head?
+- Do the head and the body turn smoothly, and does a raised arm stay up?
+
+### Tricolour Robot, first version (designed 2026-12-26, not built yet)
+
+Things to check in the first build:
+- Do the joints hold a pose, or do they get loose after a while?
+- Does the big robot stand safely on two feet, also with the rifle up?
+- Are the smallest parts (elbow forks, face, crest, thrusters) still pleasant to make on 160 g paper?
+
+### Red Supercar, version 2 (designed 2026-12-26, not built yet)
+
+Version 1 was never built. It was checked against the lessons from the later models, and these joints were changed: axles with flaps that lock inside the wheels, frames with feet through the floor, mirrors fixed through a hole, and a wing held between the layers of the fins.
+
+Things to check in the first build:
+- Can the flaps of the axle be folded open inside the 35 mm wheels, and do the wheels run straight?
+- Do the six feet of the frames find their slots when the shell is lowered?
+- Do the wing and its two inner layers slide between the fins as one piece?
+
+### Yellow Supercar, first version (designed 2026-12-26, not built yet)
+
+It still has the first kind of axle, frames and mirrors.
+
+Things to check in the first build:
+- Do the rolled axles really come out at 5 mm, and do the wheels turn freely and run straight?
+- Does the shell slide over the chassis easily, and can the flaps in the wheel openings be reached?
+- Are the small flaps above the front wheels, and the mirrors, still pleasant to make on 160 g paper?
+- Do the two frames keep the body straight?
+
+### Twin-Tail Glider and Jumbo Glider, first versions (designed 2026-12-26, not built yet)
+
+Things to check in the first build:
+- Twin-Tail Glider: does the deck close well over the wing roots, and do the fins stand firmly in their slots?
+- Twin-Tail Glider: is the 4 mm bend in the tailplane right, or does it climb too much or dive?
+- Jumbo Glider: are the small parts (pylons, wing pockets, joiners) still pleasant to make on 80 g paper?
+- Both: how much clay was needed, and how far did they fly?
+
+### Double-Deck Glider, first version (built on 80 g paper, feedback 2026-12-26)
+
+Overall: finished, and very interesting to build.
+
+| What happened | What we changed in version 2 |
+|---|---|
+| Too many places to fold on the body. The folds were skipped, and that was fine. | No folds on the body: it is rolled. |
+| The supporting rings had corners, so they didn't fit the round body and were not used. | The rings are gone. Paper joiners with the same shape as the body take their place. |
+| Gluing the bands of the body together was difficult. | 6 body parts instead of 11, and 4 joiners that sit inside the joints. Black marks on top show how to line them up. |
+| The tail was easy to make, but quite soft on 80 g paper. | Two extra layers inside the tailplane and two inside the fin. |
+| The fin was two sheets glued on top of the tail, and not very stable. | The fin goes through a slot in the body and stands on the tailplane with two glued feet. The flaps on the outside are only extra support. |
+| The shape of the main wings was fine. | The shape is the same. |
+| It was not clear where to attach the wings; it was done by feeling. | The outline of each wing is drawn on the body. A slot and a wing beam put it in the right place. |
+| Nothing made the main wings stronger; they were only glued to the soft body. | A 10-layer paper beam goes through the body into both wings, with folded spars inside the wings and double side plates in the body. |
+| The nose was difficult to close and needed sticky tape. | The nose is made separately, with its back open, and then slides into the body like a plug. |
+
+Also changed to follow the project rules: no grey board and no tape, one kind of paper (120 g), every part drawn as often as it is needed, and parts packed closely on the pages.
+
+Version 2 has not been built yet. Things to check in the next build:
+- Do the joiners slide into the body tubes easily, or are they too tight or too loose?
+- Is the 10-layer wing beam stiff enough, and is it easy to cut?
+- Does the nose hold without glue during the test flights?
+- How much clay was needed, and how far did it fly?

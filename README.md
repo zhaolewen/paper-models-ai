@@ -1,0 +1,65 @@
+# Paper models
+
+Paper models to print on A4, cut out, fold and glue. Each one comes as a coloured PDF and as a PDF to colour in yourself.
+
+## How to print
+
+- Print at "Actual size" / 100%, not "Fit to page".
+- Print every page once: every part is drawn as many times as you need it.
+- The first page of each model names the paper to use and anything else you need. Some models use string, toothpicks or modelling clay.
+
+These models were designed with the help of AI (Claude). Many have not been test-built yet. [LESSONS-LEARNED.md](LESSONS-LEARNED.md) says what was learned from real builds and what still needs checking.
+
+## For children
+
+| | Model | Print |
+|---|---|---|
+| <img src="for-children/moving-robot/cover.png" width="260" alt="Pip the Robot"> | **Pip the Robot**<br>head, arms, body and legs turn | [coloured](for-children/moving-robot/moving-robot-coloured.pdf) · [to colour in](for-children/moving-robot/moving-robot-to-colour-in.pdf) |
+| <img src="for-children/little-helicopter/cover.png" width="260" alt="Zip the Helicopter"> | **Zip the Helicopter**<br>the rotors turn | [coloured](for-children/little-helicopter/little-helicopter-coloured.pdf) · [to colour in](for-children/little-helicopter/little-helicopter-to-colour-in.pdf) |
+| <img src="for-children/fire-engine/cover.png" width="260" alt="Fire Engine"> | **Fire Engine**<br>the ladder turns, the wheels roll | [coloured](for-children/fire-engine/fire-engine-coloured.pdf) · [to colour in](for-children/fire-engine/fire-engine-to-colour-in.pdf) |
+| <img src="for-children/police-car/cover.png" width="260" alt="Police Car"> | **Police Car**<br>the wheels roll | [coloured](for-children/police-car/police-car-coloured.pdf) · [to colour in](for-children/police-car/police-car-to-colour-in.pdf) |
+| <img src="for-children/ambulance/cover.png" width="260" alt="Ambulance"> | **Ambulance**<br>the back door opens, the wheels roll | [coloured](for-children/ambulance/ambulance-coloured.pdf) · [to colour in](for-children/ambulance/ambulance-to-colour-in.pdf) |
+| <img src="for-children/rolling-car/cover.png" width="260" alt="Car"> | **Car**<br>the wheels turn | [coloured](for-children/rolling-car/rolling-car-coloured.pdf) · [to colour in](for-children/rolling-car/rolling-car-to-colour-in.pdf) |
+| <img src="for-children/fighter-jet/cover.png" width="260" alt="Fighter Jet"> | **Fighter Jet** | [coloured](for-children/fighter-jet/fighter-jet-coloured.pdf) · [to colour in](for-children/fighter-jet/fighter-jet-to-colour-in.pdf) |
+| <img src="for-children/sailing-boat/cover.png" width="260" alt="Sailing Boat"> | **Sailing Boat** | [coloured](for-children/sailing-boat/sailing-boat-coloured.pdf) · [to colour in](for-children/sailing-boat/sailing-boat-to-colour-in.pdf) |
+| <img src="for-children/santa-sledge/cover.png" width="260" alt="Santa's Sledge"> | **Santa's Sledge** | [coloured](for-children/santa-sledge/santa-sledge-coloured.pdf) · [to colour in](for-children/santa-sledge/santa-sledge-to-colour-in.pdf) |
+| <img src="for-children/christmas-plane/cover.png" width="260" alt="Christmas Plane"> | **Christmas Plane** | [coloured](for-children/christmas-plane/christmas-plane-coloured.pdf) · [to colour in](for-children/christmas-plane/christmas-plane-to-colour-in.pdf) |
+| <img src="for-children/snow-cube/cover.png" width="260" alt="Snow Cube"> | **Snow Cube** | [coloured](for-children/snow-cube/snow-cube-coloured.pdf) · [to colour in](for-children/snow-cube/snow-cube-to-colour-in.pdf) |
+| <img src="for-children/winter-castle/cover.png" width="260" alt="Frostberry Castle"> | **Frostberry Castle** | [coloured](for-children/winter-castle/castle-coloured.pdf) · [to colour in](for-children/winter-castle/castle-to-colour-in.pdf) |
+| <img src="for-children/ice-palace/cover.png" width="260" alt="Ice Palace"> | **Ice Palace** | [coloured](for-children/ice-palace/ice-palace-coloured.pdf) · [to colour in](for-children/ice-palace/ice-palace-to-colour-in.pdf) |
+| <img src="for-children/ice-palace-blue/cover.png" width="260" alt="Blue Ice Palace"> | **Blue Ice Palace** | [coloured](for-children/ice-palace-blue/ice-palace-blue-coloured.pdf) · [to colour in](for-children/ice-palace-blue/ice-palace-blue-to-colour-in.pdf) |
+
+## For adults
+
+| | Model | Print |
+|---|---|---|
+| <img src="for-adults/road-bike/cover.png" width="260" alt="Road Bike"> | **Road Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/road-bike/road-bike-coloured.pdf) · [to colour in](for-adults/road-bike/road-bike-to-colour-in.pdf) |
+| <img src="for-adults/triathlon-bike/cover.png" width="260" alt="Triathlon Bike"> | **Triathlon Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/triathlon-bike/triathlon-bike-coloured.pdf) · [to colour in](for-adults/triathlon-bike/triathlon-bike-to-colour-in.pdf) |
+| <img src="for-adults/ladder-truck/cover.png" width="260" alt="Ladder Truck"> | **Ladder Truck**<br>the ladder turns, lifts and slides out, the wheels roll | [coloured](for-adults/ladder-truck/ladder-truck-coloured.pdf) · [to colour in](for-adults/ladder-truck/ladder-truck-to-colour-in.pdf) |
+| <img src="for-adults/attack-helicopter/cover.png" width="260" alt="Attack Helicopter"> | **Attack Helicopter**, inspired by the Boeing AH-64 Apache<br>moving parts | [coloured](for-adults/attack-helicopter/attack-helicopter-coloured.pdf) · [to colour in](for-adults/attack-helicopter/attack-helicopter-to-colour-in.pdf) |
+| <img src="for-adults/deep-sea-robot/cover.png" width="260" alt="Nauta, deep-sea robot"> | **Nauta, deep-sea robot**<br>moving joints | [coloured](for-adults/deep-sea-robot/deep-sea-robot-coloured.pdf) · [to colour in](for-adults/deep-sea-robot/deep-sea-robot-to-colour-in.pdf) |
+| <img src="for-adults/swing-wing-jet/cover.png" width="260" alt="Swing-Wing Jet"> | **Swing-Wing Jet**, inspired by the Grumman F-14 Tomcat<br>display model | [coloured](for-adults/swing-wing-jet/swing-wing-jet-coloured.pdf) · [to colour in](for-adults/swing-wing-jet/swing-wing-jet-to-colour-in.pdf) |
+| <img src="for-adults/twin-tail-glider/cover.png" width="260" alt="Twin-Tail Glider"> | **Twin-Tail Glider**, inspired by the Grumman F-14 Tomcat<br>designed to glide | [coloured](for-adults/twin-tail-glider/twin-tail-glider-coloured.pdf) · [to colour in](for-adults/twin-tail-glider/twin-tail-glider-to-colour-in.pdf) |
+| <img src="for-adults/jumbo-glider/cover.png" width="260" alt="Jumbo Glider"> | **Jumbo Glider**, inspired by the Boeing 747<br>designed to glide | [coloured](for-adults/jumbo-glider/jumbo-glider-coloured.pdf) · [to colour in](for-adults/jumbo-glider/jumbo-glider-to-colour-in.pdf) |
+| <img src="for-adults/double-deck-glider/cover.png" width="260" alt="Double-Deck Glider"> | **Double-Deck Glider**, inspired by the Airbus A380<br>designed to glide | [coloured](for-adults/double-deck-glider/double-deck-glider-coloured.pdf) · [to colour in](for-adults/double-deck-glider/double-deck-glider-to-colour-in.pdf) |
+| <img src="for-adults/santa-double-deck-glider/cover.png" width="260" alt="Santa's Double-Deck Glider"> | **Santa's Double-Deck Glider**, inspired by the Airbus A380<br>designed to glide | [coloured](for-adults/santa-double-deck-glider/santa-double-deck-glider-coloured.pdf) · [to colour in](for-adults/santa-double-deck-glider/santa-double-deck-glider-to-colour-in.pdf) |
+
+## Change a model
+
+Each folder has the Python script that draws its model. With [uv](https://docs.astral.sh/uv/) installed, run for example:
+
+```bash
+uv run for-children/fire-engine/make_fire_engine.py
+```
+
+This also makes PNG images of every page. They are not kept in this repository, because they show the same as the PDFs.
+
+The design rules are in [CLAUDE.md](CLAUDE.md).
+
+## Licence
+
+Everything here, models and scripts, is under [CC BY-NC-SA 4.0](LICENSE): you may print, share and change it, as long as you give credit, don't use it commercially, and share your changes under the same licence.
+
+Credit: "Paper models by zhaolewen", with a link to this page.
+
+Some models are inspired by real aircraft. Their names appear only to say so. This project is not connected with, or approved by, their makers.
