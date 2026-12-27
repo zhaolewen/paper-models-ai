@@ -22,6 +22,7 @@ GW, GH = 22, 30                                    # present
 DL, DH, DW, DB = 44, 40, 14, 18                    # reindeer: length, height, width, body depth
 DEER = [(0, 0), (8, 0), (9, 22), (35, 22), (36, 0), (44, 0), (44, 40), (0, 40)]
 HEAD = [(0, 0), (13, 0), (14, 13), (24, 13), (27, 17), (25, 22), (15, 26), (21, 33), (20, 40), (16, 39), (13, 33), (13, 44), (8, 44), (7, 32), (0, 28)]
+FOOT, MARK = 5, "#C3D6E2"                          # glue flaps under the feet, and the places for glue on the snow
 DX, DY = -76, 17                                   # reindeer place
 
 def P(pts, fill=None, **k): return poly(pts, fill=fill, **{"stroke": INK, **k})
@@ -89,10 +90,10 @@ def head_art():
 PLATE = [(-86, -36), (98, -36), (106, -26), (106, 27), (98, 37), (-86, 37), (-94, 27), (-94, -26)]; RIM = 6
 def plate_art():
     a = [P(PLATE, SNOW, stroke=None)]
-    for s in (-1, 1): a.append(box_(0, s * 17 - 1.5, 92, s * 17 + 1.5, WHITE))
+    for s in (-1, 1): a.append(box_(0, s * 17 - 1.5, 92, s * 17 + 1.5, MARK))
     for s in (-1, 1):
         for x in (0, 36):
-            for e in (-1, 1): a.append(box_(DX + x, s * DY + e * DW / 2 - 1.5, DX + x + 8, s * DY + e * DW / 2 + 1.5, WHITE))
+            for e in (-1, 1): a.append(box_(DX + x, min(s * DY + e * DW / 2, s * DY + e * (DW / 2 - FOOT)), DX + x + 8, max(s * DY + e * DW / 2, s * DY + e * (DW / 2 - FOOT)), MARK))      # the flaps of the feet
     return a + [st(x, y, r, WHITE) for x, y, r in ((-14, 29, 4), (-15, -28, 4), (99, 0, 4), (45, 0, 5), (-86, 0, 3), (40, 29, 3), (60, -28, 3))]
 
 def tower(page, name, x, y, w, h, art, tab, tip=None, s=0):
@@ -140,10 +141,12 @@ def build():
 
     g = Page("Two reindeer and the snow"); out.append(g)
     for k in range(2):
-        d = Part(g, f"Reindeer {k+1}"); x, y = 30 + 92 * k, 144.5
+        d = Part(g, f"Reindeer {k+1}"); x, y = 30 + 92 * k, 139.8
         d.face(rect(DL, DW), deer_top(), place(x, y))
-        d.face(DEER, flip(deer_side(), DL), place(x + DL, y + DW, 0, DL, 0) if False else place(x + DL, y + DW + DH, math.pi))
+        d.face(DEER, flip(deer_side(), DL), place(x + DL, y + DW + DH, math.pi))
         d.face(DEER, deer_side(), place(x, y - DH))
+        for u in (0, DL - 8):                      # a flap under every foot
+            d.tab((x + u, y - DH), (x + u + 8, y - DH), FOOT, 1, 1); d.tab((x + u + 8, y + DW + DH), (x + u, y + DW + DH), FOOT, 1, 1)
         d.cuts.append(((x + .8, y + DW / 2), (x + 14.2, y + DW / 2)))
         d.folds += [((x, y), (x + DL, y)), ((x, y + DW), (x + DL, y + DW))]
         for f, t in ((place(x - DB, y + DW, -math.pi / 2), 0), (place(x + DL + DB, y, math.pi / 2), 1)):
@@ -198,8 +201,8 @@ if __name__ == "__main__":
         ("Sledge:", "fold up the four sides and glue the flaps inside. Glue the two runners under it, curls to the front (the low end)."),
         ("Santa:", "fold him into a box, glue the long flap, then close his hat, one small flap at a time. Glue his arms on the marks."),
         ("Load up:", "make the sack the same way, and the present. Glue the sack at the back, Santa in the middle and the present in front."),
-        ("Reindeer:", "fold the sides down and glue the front and back flaps inside. Cut the slot in the back, push the flaps of the head through it and glue them flat underneath, nose to the front."),
-        ("Snow:", "fold its edges down. Fold the two beams into square tubes and glue them under it. Glue the sledge and the reindeer on their marks."),
-        ("Reins:", "tie or glue some thread from Santa's mittens to the reindeer."),
+        ("Reindeer:", "fold the sides down and glue the front and back flaps inside. Fold the flaps of the feet inwards. Cut the slot in the back, push the flaps of the head through and glue them underneath, nose to the front."),
+        ("Snow:", "fold its edges down. Glue the beams into square tubes and put them under it. Glue the feet on the small blue marks. Put glue on the bottom edge of the runners and set them on the long marks."),
+        ("Reins:", "tie or glue thread from Santa to the reindeer."),
     ]
     mc.main()

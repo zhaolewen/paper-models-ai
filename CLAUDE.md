@@ -34,7 +34,7 @@ Before designing or changing a model, also read [LESSONS-LEARNED.md](LESSONS-LEA
 
 ## 5. Levels and files
 
-- Simple models go in `for-children/`, complex ones in `for-adults/`. Each model has its own folder.
+- Simple models go in `for-children/`, complex ones in `for-adults/`. Each model has its own folder. Masks go in `for-children/masks/`: little folding and gluing, the design is what counts.
 - Every model comes as a coloured PDF and a to-colour-in PDF, both for A4, plus PNG images of the pages. The scripts make the PNG images; git keeps only the small `cover.png` of each model.
 - Give a model a neutral name of its own, never the name of a real brand, product or character: in the title, file names, folders and drawings. If it is based on something real, say so in one line under the title: "Inspired by the ... Not made or approved by ..."
 

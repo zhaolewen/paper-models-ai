@@ -28,11 +28,24 @@ These models were designed with the help of AI (Claude). Many have not been test
 | <img src="for-children/winter-castle/cover.png" width="260" alt="Frostberry Castle"> | **Frostberry Castle** | [coloured](for-children/winter-castle/castle-coloured.pdf) · [to colour in](for-children/winter-castle/castle-to-colour-in.pdf) |
 | <img src="for-children/ice-palace/cover.png" width="260" alt="Ice Palace"> | **Ice Palace** | [coloured](for-children/ice-palace/ice-palace-coloured.pdf) · [to colour in](for-children/ice-palace/ice-palace-to-colour-in.pdf) |
 | <img src="for-children/ice-palace-blue/cover.png" width="260" alt="Blue Ice Palace"> | **Blue Ice Palace** | [coloured](for-children/ice-palace-blue/ice-palace-blue-coloured.pdf) · [to colour in](for-children/ice-palace-blue/ice-palace-blue-to-colour-in.pdf) |
+| <img src="for-children/little-iron-tower/cover.png" width="260" alt="Little Iron Tower"> | **Little Iron Tower**, inspired by the Eiffel Tower<br>30 cm high | [coloured](for-children/little-iron-tower/little-iron-tower-coloured.pdf) · [to colour in](for-children/little-iron-tower/little-iron-tower-to-colour-in.pdf) |
+| <img src="for-children/little-triumphal-arch/cover.png" width="260" alt="Little Triumphal Arch"> | **Little Triumphal Arch**, inspired by the Arc de Triomphe<br>with a flag under the arch | [coloured](for-children/little-triumphal-arch/little-triumphal-arch-coloured.pdf) · [to colour in](for-children/little-triumphal-arch/little-triumphal-arch-to-colour-in.pdf) |
+
+### Masks
+
+Easy to make: cut out, fold two flaps, glue on the paper head straps.
+
+| | Mask | Print |
+|---|---|---|
+| <img src="for-children/masks/butterfly-mask/cover.png" width="260" alt="Pink Butterfly Mask"> | **Pink Butterfly Mask**<br>covers the eyes, the body hangs over the nose | [coloured](for-children/masks/butterfly-mask/butterfly-mask-coloured.pdf) · [to colour in](for-children/masks/butterfly-mask/butterfly-mask-to-colour-in.pdf) |
+| <img src="for-children/masks/robot-mask/cover.png" width="260" alt="Beep the Robot Mask"> | **Beep the Robot Mask**<br>covers the whole face | [coloured](for-children/masks/robot-mask/robot-mask-coloured.pdf) · [to colour in](for-children/masks/robot-mask/robot-mask-to-colour-in.pdf) |
 
 ## For adults
 
 | | Model | Print |
 |---|---|---|
+| <img src="for-adults/iron-tower/cover.png" width="260" alt="Great Iron Tower"> | **Great Iron Tower**, inspired by the Eiffel Tower<br>41 cm high, with open legs and arches | [coloured](for-adults/iron-tower/iron-tower-coloured.pdf) · [to colour in](for-adults/iron-tower/iron-tower-to-colour-in.pdf) |
+| <img src="for-adults/triumphal-arch/cover.png" width="260" alt="Grand Triumphal Arch"> | **Grand Triumphal Arch**, inspired by the Arc de Triomphe<br>open passages in both directions, sculptures in layers | [coloured](for-adults/triumphal-arch/triumphal-arch-coloured.pdf) · [to colour in](for-adults/triumphal-arch/triumphal-arch-to-colour-in.pdf) |
 | <img src="for-adults/electric-crossover/cover.png" width="260" alt="Electric Crossover"> | **Electric Crossover**, inspired by the Tesla Model Y<br>the front doors, the front lid and the tailgate open, the wheels turn | [coloured](for-adults/electric-crossover/electric-crossover-coloured.pdf) · [to colour in](for-adults/electric-crossover/electric-crossover-to-colour-in.pdf) |
 | <img src="for-adults/mining-truck/cover.png" width="260" alt="Giant Mining Truck"> | **Giant Mining Truck**, inspired by the Caterpillar 797F<br>the dump body tips up, the wheels turn | [coloured](for-adults/mining-truck/mining-truck-coloured.pdf) · [to colour in](for-adults/mining-truck/mining-truck-to-colour-in.pdf) |
 | <img src="for-adults/wedge-pickup/cover.png" width="260" alt="Wedge Pickup"> | **Wedge Pickup**, inspired by the Tesla Cybertruck<br>the front doors, the front lid, the load bed and the tailgate open, the wheels turn | [coloured](for-adults/wedge-pickup/wedge-pickup-coloured.pdf) · [to colour in](for-adults/wedge-pickup/wedge-pickup-to-colour-in.pdf) |
@@ -67,4 +80,4 @@ Everything here, models and scripts, is under [CC BY-NC-SA 4.0](LICENSE): you ma
 
 Credit: "Paper models by zhaolewen", with a link to this page.
 
-Some models are inspired by real aircraft, cars and trucks. Their names appear only to say so. This project is not connected with, or approved by, their makers.
+Some models are inspired by real aircraft, cars, trucks and monuments. Their names appear only to say so. This project is not connected with, or approved by, their makers or owners.

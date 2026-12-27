@@ -13,18 +13,24 @@ STANDARDS = {
 MODELS = {
     "for-children/moving-robot": ("Pip the Robot", 2, 4, 1, ""),
     "for-children/little-helicopter": ("Zip the Helicopter", 1, 4, 0, ""),
-    "for-children/fire-engine": ("Fire Engine", 1, 4, 0, ""),
-    "for-children/police-car": ("Police Car", 1, 4, 0, ""),
-    "for-children/ambulance": ("Ambulance", 1, 4, 0, ""),
+    "for-children/fire-engine": ("Fire Engine", 2, 4, 1, ""),
+    "for-children/police-car": ("Police Car", 2, 4, 0, ""),
+    "for-children/ambulance": ("Ambulance", 2, 4, 0, ""),
     "for-children/rolling-car": ("Minty Roller (car)", 2, 4, 0, ""),
     "for-children/fighter-jet": ("Orange Comet Jet", 2, 4, 0, ""),
     "for-children/sailing-boat": ("Sunny Gull (sailing boat)", 2, 4, 0, ""),
-    "for-children/santa-sledge": ("Santa's Starlight Sledge", 2, 4, 0, ""),
+    "for-children/santa-sledge": ("Santa's Starlight Sledge", 3, 4, 2, ""),
     "for-children/christmas-plane": ("Santa's Red-Nose Plane", 2, 4, 0, ""),
     "for-children/snow-cube": ("Snowy Star Cube", 2, 4, 0, ""),
     "for-children/winter-castle": ("Frostberry Castle", 2, 4, 0, ""),
     "for-children/ice-palace": ("Moonglow Crystal Palace", 2, 4, 0, ""),
     "for-children/ice-palace-blue": ("Blue Moon Ice Palace", 2, 4, 0, ""),
+    "for-children/little-iron-tower": ("Little Iron Tower", 1, 4, 0, ""),
+    "for-children/little-triumphal-arch": ("Little Triumphal Arch", 1, 4, 0, ""),
+    "for-children/masks/butterfly-mask": ("Pink Butterfly Mask", 1, 4, 0, ""),
+    "for-children/masks/robot-mask": ("Beep the Robot Mask", 1, 4, 0, ""),
+    "for-adults/iron-tower": ("Great Iron Tower", 1, 4, 0, ""),
+    "for-adults/triumphal-arch": ("Grand Triumphal Arch", 1, 4, 0, ""),
     "for-adults/road-bike": ("Road Bike", 1, 4, 0, ""),
     "for-adults/triathlon-bike": ("Triathlon Bike", 1, 4, 0, ""),
     "for-adults/ladder-truck": ("Ladder Truck", 1, 4, 0, ""),
@@ -45,12 +51,12 @@ MODELS = {
 
 def cover_line(folder):
     """the small line on the cover of the model in this folder"""
-    _, version, standard, _, _ = MODELS["/".join(Path(folder).resolve().parts[-2:])]
+    _, version, standard, _, _ = MODELS[Path(folder).resolve().relative_to(ROOT).as_posix()]
     return f"Version {version}, design standard {standard}"
 
 def write():
     new = max(STANDARDS)
-    have = {f"{p.parent.parent.name}/{p.parent.name}" for p in ROOT.glob("for-*/*/make_*.py")}
+    have = {p.parent.relative_to(ROOT).as_posix() for g in ("for-*/*/make_*.py", "for-*/masks/*/make_*.py") for p in ROOT.glob(g)}
     assert have <= set(MODELS), ("not in versions.py:", have-set(MODELS))
     for k, (name, v, s, built, missing) in MODELS.items():
         assert s in STANDARDS and 0 <= built <= v and bool(missing) == (s < new), (k, "check the numbers")
