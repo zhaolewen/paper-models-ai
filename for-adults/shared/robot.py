@@ -3,6 +3,7 @@ Every joint is a rolled peg through holes, held by a round cap on each end. x to
 Shapes are in mm in the standing pose; pictures turn them round the joints."""
 import math, itertools
 from papercraft import *
+from shapely.geometry import Point
 from shapely import constrained_delaunay_triangles
 from reportlab.pdfgen import canvas
 
@@ -58,6 +59,26 @@ class Robot:
         for f in pc.faces:
             if abs(np.dot(p-f.p3[0], f.n)) < .15 and Polygon(f.p2).buffer(-dia/2-1).contains(Polygon(disc(*f.flat(p), .01, 4))): pc.holes.append((*f.flat(p), dia)); n += 1
         assert n, (key, "no wall for the hole", p)
+    def covered(s):
+        """holes that end up behind a glue flap of the same part: (part, hole, mm of overlap)"""
+        out = []
+        for key, pc in s.pieces.items():
+            for t in pc.tabs:
+                f = next((f for f in pc.faces if any(min(math.dist(a, t["p"])+math.dist(b, t["q"]), math.dist(a, t["q"])+math.dist(b, t["p"])) < .01 for a, b in zip(f.p2, f.p2[1:]+f.p2[:1]))), None)
+                if f is None: continue
+                P, Q = (f.O+f.U*x+f.V*y for x, y in (t["p"], t["q"])); near = lambda g, X: any(np.linalg.norm(X-r) < .01 for r in g.p3)
+                for g in pc.faces:
+                    if g is f or not (near(g, P) and near(g, Q)): continue
+                    p, q = V(*t["p"]), V(*t["q"]); u = unit(q-p); a, b = V(*g.flat(P)), V(*g.flat(Q)); w = unit(b-a); m = V(-w[1], w[0]); m = m if np.dot(np.mean(g.p2, axis=0)-a, m) > 0 else -m
+                    lie = Polygon([a+w*np.dot(V(*r)-p, u)+m*abs(np.dot(V(*r)-p, V(-u[1], u[0]))) for r in t["poly"].exterior.coords])      # the flap, folded behind face g
+                    out += [(key, (round(x, 1), round(y, 1), d), round(d/2-lie.distance(Point(x, y)), 1)) for x, y, d in pc.holes if Polygon(g.p2).contains(Point(x, y)) and lie.distance(Point(x, y)) < d/2]
+        return out
+    def swap_tab(s, key, P, Q):
+        """move the glue flap on the edge P-Q to the other face that meets there"""
+        pc = s.pieces[key]; P, Q = V(*P), V(*Q); has = lambda f: [any(np.linalg.norm(X-r) < .01 for r in f.p3) for X in (P, Q)] == [True, True]; F = [f for f in pc.faces if has(f)]; assert len(F) == 2, (key, "no such edge")
+        same = lambda f, a, b: min(math.dist(f.flat(P), a)+math.dist(f.flat(Q), b), math.dist(f.flat(P), b)+math.dist(f.flat(Q), a)) < .01
+        t, f = next((t, f) for t in pc.tabs for f in F if same(f, t["p"], t["q"])); pc.tabs.remove(t); pc.folds = [e for e in pc.folds if not same(f, *e)]
+        pc.edge_tab(F[1-F.index(f)], P, Q, h=t["h"]); pc.finish()
     def wheel(s, key, name, c, g, w, r, hub, colour, group, art=(), n=12, hole=9., r0=None):
         """hollow wheel round c = inner side: a cup with a hole, and an outer face that is glued on last and locks the flaps of the axle. g: side (1 or -1)"""
         x, y, z = c; o = lambda q, Y: [(x+q*math.cos(t), Y, z+q*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]

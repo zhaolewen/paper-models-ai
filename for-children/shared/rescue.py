@@ -6,6 +6,7 @@ from robot import *
 
 RED, BLUE, SKY, YEL, WHITE, BROWN, DARK, GREY2, CREAM = "#E3483C", "#2F6DB5", "#BFE4F2", "#FFD25E", "#FFFFFF", "#A9713F", "#33414E", "#C4CCD2", "#F3DDBE"
 W, D, H, WR = 21., 8.4, 9.2, 12.                          # half width, tubes, holes, wheel radius
+RIM = np.radians(281.25+np.linspace(0, 337.5, 61))        # a round wheel, with one short flat edge at the bottom where it is folded double
 
 def bear(v, x, z, r, s=1):
     e = [fl(v, disc(x+d*r*.75, z+r*.75, r*.38, 16), BROWN) for d in (-1, 1)]
@@ -16,11 +17,16 @@ def vehicle(file, title, sub, accent, colour, prof, axles, art, order):
     s.joints, s.chains = {}, dict(body=[])
     arch = [fl("side", disc(x, WR, WR+2.5), DARK) for x in axles]
     s.block("A", "Body", side(prof, -W, W), colour, "body", art+arch, [((x, g*W, WR), H) for x in axles for g in (-1, 1)], h=6)
+    x0, x1 = (f(p[0] for p in prof if p[1] == prof[0][1]) for f in (min, max)); z = prof[0][1]       # the floor flap must not cover the holes: put it on the side wall
+    for y in (-W, W):
+        try: s.swap_tab("A", (x0, y, z), (x1, y, z))
+        except StopIteration: pass                    # this side is joined by a fold
+    assert not s.covered(), s.covered()
     for i, x in enumerate(axles, 1):
         n = ("front", "back")[i-1]
         s.tube(f"X{i}", f"Axle, {n}", (x, -W-1.6, WR), (x, W+1.6, WR), D, 90, "body", h=5.5)
         for g, L in ((1, "R"), (-1, "L")):
-            s.plate(f"W{i}{L}", f"Wheel, {n} {'right' if g > 0 else 'left'}", [(x+WR*math.cos(t), g*(W+2), WR+WR*math.sin(t)) for t in (np.arange(16)+.5)*math.pi/8], (0, g, 0), 11, DARK, "body", None, [fl("side", disc(x, WR, 7), GREY2), fl("side", disc(x, WR, 2.5, 20), DARK)]+[fl("side", disc(x+4.8*math.cos(t), WR+4.8*math.sin(t), .9, 12), DARK) for t in np.arange(5)*2*math.pi/5])
+            s.plate(f"W{i}{L}", f"Wheel, {n} {'right' if g > 0 else 'left'}", [(x+WR*math.cos(t), g*(W+2), WR+WR*math.sin(t)) for t in RIM], (0, g, 0), len(RIM)-1, DARK, "body", None, [fl("side", disc(x, WR, 7), GREY2), fl("side", disc(x, WR, 2.5, 20), DARK)]+[fl("side", disc(x+4.8*math.cos(t), WR+4.8*math.sin(t), .9, 12), DARK) for t in np.arange(5)*2*math.pi/5])
     return s
 WHEELS = ["W1R", "W1L", "W2R", "W2L"]
 def words(s, size, moves, extra, last):

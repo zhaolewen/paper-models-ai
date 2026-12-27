@@ -21,23 +21,29 @@ This page is written by `versions.py`. Change the facts there, not here.
 |---|---|---|---|---|
 | Pip the Robot | 2 | 4 | only version 1 | - |
 | Zip the Helicopter | 1 | 4 | no | - |
-| Fire Engine | 1 | 4 | no | - |
-| Police Car | 1 | 4 | no | - |
-| Ambulance | 1 | 4 | no | - |
+| Fire Engine | 2 | 4 | only version 1 | - |
+| Police Car | 2 | 4 | no | - |
+| Ambulance | 2 | 4 | no | - |
 | Minty Roller (car) | 2 | 4 | no | - |
 | Orange Comet Jet | 2 | 4 | no | - |
 | Sunny Gull (sailing boat) | 2 | 4 | no | - |
-| Santa's Starlight Sledge | 2 | 4 | no | - |
+| Santa's Starlight Sledge | 3 | 4 | only version 2 | - |
 | Santa's Red-Nose Plane | 2 | 4 | no | - |
 | Snowy Star Cube | 2 | 4 | no | - |
 | Frostberry Castle | 2 | 4 | no | - |
 | Moonglow Crystal Palace | 2 | 4 | no | - |
 | Blue Moon Ice Palace | 2 | 4 | no | - |
+| Little Iron Tower | 1 | 4 | no | - |
+| Little Triumphal Arch | 1 | 4 | no | - |
+| Pink Butterfly Mask | 1 | 4 | no | - |
+| Beep the Robot Mask | 1 | 4 | no | - |
 
 ## For adults
 
 | Model | Version | Standard | Really built | Missing for standard 4 |
 |---|---|---|---|---|
+| Great Iron Tower | 1 | 4 | no | - |
+| Grand Triumphal Arch | 1 | 4 | no | - |
 | Road Bike | 1 | 4 | no | - |
 | Triathlon Bike | 1 | 4 | no | - |
 | Ladder Truck | 1 | 4 | no | - |

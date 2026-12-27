@@ -42,6 +42,10 @@ Use these when designing any new model.
 - Give wheel arches an inner wall. Otherwise you can look straight through the car.
 - Test doors against the thin body panels too, not only against closed boxes, and try a pose that must fail.
 
+**Holes and wheels** (learned from building the Fire Engine)
+- No glue flap may end up behind a hole. Put the flap on the other side of that edge. `covered()` in `for-adults/shared/robot.py` finds such holes.
+- Flat wheels are drawn round. Only hollow wheels with a folded edge need straight sides.
+
 **Moving joints**
 - A tube glued only at the edge of a hole, or a cap glued only on the end of a tube, falls off (learned from building Pip). Give the tube flaps on its ends that fold open like a flower, and glue those.
 - Make a tube a few mm longer than the parts on it, so that the glue of the cap can't reach the part that must turn.
@@ -69,6 +73,22 @@ From design, not yet tested:
 - A base doesn't need cardboard: fold its edges down like a lid, and glue two folded square tubes under it.
 - A mast: a folded square tube that goes through two holes, with its foot flaps glued on the outside, where you can see the mark.
 
+**Masks** (from design, not yet tested)
+- Hold a mask with paper straps that hook into each other with two slits. No string round the head of a child.
+- A strap turns over when it goes to the other side of the head. Two glued straps with their slits in the same edge on the page therefore fit into each other; slits in opposite edges don't.
+- Print several numbered places for the slit, and let people cut only the one that fits.
+- Eye holes of about 40 x 28 mm, with 58 mm between their middles, fit most children. Leave room for the nose, and for the mouth if the mask covers it.
+
+**Buildings and towers** (from design, not yet tested)
+- Wide, flat boxes don't fit on A4 as a ring of four sides. Make them as a lid: a top with its four sides folded down.
+- A tall spire: closed boxes glued on each other, each one as wide as the top of the box below.
+- Build legs upside down on the plate above them, then turn everything over.
+- Tunnels hold the walls of an arch in place: glue the walls on the flaps of the tunnels, starting at the feet.
+
+**Figures that stand on a base** (learned from building the Sledge)
+- Every foot needs a glue flap and a marked place on the base. Don't let a leg end in a bare edge.
+- A double layer with its fold at the bottom, such as a runner, can be glued on its edge. That holds.
+
 **Closing the model**
 - Plan how the last part is closed. If you can't reach inside any more, make it a plug that slides in.
 - No sticky tape. If a joint seems to need tape, the joint must be designed better.
@@ -82,6 +102,44 @@ From design, not yet tested:
 - Strong parts can be made by folding printing paper into many layers and gluing them.
 
 ## Build log
+
+### Great Iron Tower, Little Iron Tower, Grand and Little Triumphal Arch, first versions (designed 2026-12-27, not built yet)
+
+Things to check in the first build:
+- Towers: does the spire stay straight, and are the boxes at the top still pleasant to fold?
+- Great Iron Tower: do the four leaning legs meet both the plate above and the feet below?
+- Arches: do the small flaps of the vaults go behind the walls easily?
+- Grand Triumphal Arch: are the sculptures easy to cut out of double paper?
+
+### Santa's Starlight Sledge, version 2 (built, feedback 2026-12-27)
+
+Overall: good.
+
+| What happened | What we changed in version 3 |
+|---|---|
+| The reindeer had no place for glue on their feet. The feet had to be folded a little to stick them on the snow. | A glue flap under each of the eight feet, and a marked place for each flap on the snow. |
+| The sledge had no flaps for the snow either, but glue on the bottom edge of the runners held well. | The runners stay the same. The steps now say to glue them on that edge, and the marks on the snow are easier to see. |
+
+### Fire Engine, version 1 (built, feedback 2026-12-27)
+
+Overall: good, only small things to improve.
+
+| What happened | What we changed in version 2 |
+|---|---|
+| On one side, the glue flap of the floor covered the two axle holes once the body was glued. | The flap is now on the side wall and is glued onto the floor, away from the holes. |
+| The wheels had 16 straight sides, but nothing folded is glued to them. | The wheels are round, with one very short flat edge where they are folded double. |
+
+The Police Car and the Ambulance have round wheels now, too. Their holes were already free.
+
+The new check also finds flaps behind holes in models that are not changed yet: Pip the Robot (about 1 mm), Road Bike and Giant Mining Truck (about 2 mm), Triathlon Bike (up to 3 mm). Fix this in their next version.
+
+### Pink Butterfly Mask and Beep the Robot Mask, first versions (designed 2026-12-27, not built yet)
+
+Things to check in the first build:
+- Do the slits stay hooked when the child moves, and does the range of 48 to 56 cm fit?
+- Are the eye holes in the right place, and does the nose have enough room?
+- Butterfly: do the wings and the feelers stay up on 160 g paper?
+- Robot: does the nose flap move forward by itself, and is the strap comfortable above the ears?
 
 ### Wedge Pickup, version 2 (designed 2026-12-27, not built yet)
 
