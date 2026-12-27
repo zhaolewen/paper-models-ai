@@ -41,13 +41,13 @@ def side_art():
     for x in (34, 50, 66): a += [P(circle(x, 18, 5.6), WHITE), P(circle(x, 18, 4), LIGHT)]
     a += cut([(22, 0), (F, 0), (L, H - HT), (L, H - HT + 4), (F, 4), (22, 4)], SIDE, GOLD)
     return a + [st(85, 21, 5), st(103, 25.5, 2.8)]
-def top_art(): return [P(rect(L, W), WHITE, stroke=None), box_(0, 0, 16, W, BROWN), box_(16, 0, 22, W, GREEN)]
+def top_art(): return [P(rect(L, W), WHITE, stroke=None), box_(0, 0, 16, W, BROWN), box_(16, 0, 22, W, GREEN), box_(47 - SB / 2, W / 2 - SB / 2, 47 + SB / 2, W / 2 + SB / 2, None), box_(L - 24, 0, L, W, None)]       # places of Santa and the tail wing
 def front_art():
     a = [P(rect(W, H), BROWN, stroke=None), P([(18 + 13 * math.cos(t / 18 * math.pi), 11 + 9.5 * math.sin(t / 18 * math.pi)) for t in range(36)], TAN)]
     for s in (-1, 1): a += [P(circle(18 + s * 7.5, 26, 5), WHITE), P(circle(18 + s * 6.5, 25.4, 2.6), BLACK), P(circle(18 + s * 6.5 + .9, 26.4, .8), WHITE, stroke=None)]
-    return a + [P([(17, 12), (19, 12)], None, w=.3, closed=False), P([(18, 11), (18, 13)], None, w=.3, closed=False)]
+    return a
 def back_art(): return [P(rect(W, HT), RED, stroke=None), st(W / 2, HT / 2, 4)]
-def bottom_art(): return [P(rect(F, W), RED, stroke=None), box_(0, 0, 16, W, BROWN), box_(16, 0, 22, W, GREEN)]
+def bottom_art(): return [P(rect(F, W), RED, stroke=None), box_(0, 0, 16, W, BROWN), box_(16, 0, 22, W, GREEN), box_(WX - 34, 0, WX, W, WHITE)]                      # place of the wing
 
 def rounded(b, c, r):
     """wing outline: straight back edge, round front corners"""
@@ -79,10 +79,11 @@ def tree():
     return a + [st(0, 40, 6)]
 BLADE = [(-4, 0)] + [(-5.5, 18)] + [(5.5 * math.cos(math.pi - t * math.pi / 10), 22 + 6 * math.sin(t * math.pi / 10)) for t in range(11)] + [(5.5, 18), (4, 0)]
 PROP = BLADE[:-1] + [(4, 0)] + [(-x, -y) for x, y in BLADE[1:-1]]
+_u = unary_union([Polygon(PROP), Polygon(circle(0, 0, 10))]); PROP = list(_u.exterior.coords)[:-1]            # round hub
 def prop():
     a = [P(PROP, WHITE, stroke=None)]
     for y in range(-32, 33, 8): a += cut([(-7, y), (7, y + 6), (7, y + 10), (-7, y + 4)], PROP, RED)
-    return a + [P(circle(0, 0, 3.6), WHITE), P([(-1.2, 0), (1.2, 0)], None, w=.3, closed=False), P([(0, -1.2), (0, 1.2)], None, w=.3, closed=False)]
+    return a + [P(circle(0, 0, 10), WHITE), P(circle(0, 0, 8), None)]
 BALL = circle(0, 0, 8)
 def ball(): return [P(BALL, "#E0261C", stroke=None), P(circle(-2.6, 3, 1.8), WHITE, stroke=None)]
 
@@ -131,22 +132,28 @@ def build():
     p.tab((x + L + HT, y + W), (x + L, y + W), 6, 2, 6.5); p.tab((x + L, y), (x + L + HT, y), 6, 6.5, 2)
     p.tab((x, y - H), (x, b), 7, 7.5, 3); p.tab((x, b), (x + F, b), 7, 3, 3); p.tab((x + F, b), (e, b), 7, 3, 3)
     p.tab((e, b), (e, y - H), 6, 3, 3); p.tab((e, y - H), (x + F, y - H), 6, 3, 20)
-    g.note(x + 47, y + W / 2 - 1, "SANTA", size=8, align="c"); g.note(x + 104, y + W / 2 - 1, "TREE", size=8, align="c")
-    g.note(x + F / 2 + 8, b + W / 2 - 1, "WING", size=8, align="c")
+    g.note(x + 47, y + W / 2 - 1, "SANTA", size=8, align="c"); g.note(x + 108, y + W / 2 - 1, "TAIL WING", size=8, align="c")
+    g.note(x + WX - 17, b + W / 2 - 1, "WING", size=8, align="c")
     for k in range(2):
         pair(g, f"Antlers {k+1}", 225, 147 - 62 * k, ANT, antlers(), -11, 11); pair(g, f"Tree {k+1}", 267, 147 - 62 * k, TREE, tree(), -16, 16)
-    q = Part(g, "Propeller"); q.face(PROP, prop(), place(232, 52, math.pi / 2)); g.note(232, 40, "PROPELLER", size=8, align="c")
-    q = Part(g, "Red nose"); q.face(BALL, ball(), place(272, 52)); g.note(272, 40, "RED NOSE", size=8, align="c")
+    p.cuts.append(((x + 7, y + W / 2 - 11.5), (x + 7, y + W / 2 + 11.5))); g.note(x + 10, y + W / 2, "slot", size=6, rot=90, align="c")
+    mc.ringcut(p, place(x - H, y + W, -math.pi / 2), W / 2, NOSE_Z, 4.5)
+    for k in (1, 2):
+        q = Part(g, f"Propeller {k}"); u = 226 + 34 * (k - 1); q.face(PROP, prop(), place(u, 42)); g.note(u, 9.5, f"PROPELLER {k}", size=7, align="c")
+    q = Part(g, "Red nose"); q.face(BALL, ball(), place(199, 62)); g.note(199, 50, "RED NOSE", size=7, align="c")
+    q = Part(g, "Ring"); q.face(circle(0, 0, 10), [P(circle(0, 0, 10), WHITE, stroke=None), P(circle(0, 0, 4.2), None)], place(199, 34)); g.note(199, 20, "DISC", size=7, align="c")
 
     g = Page("Wings, Santa and the present"); out.append(g)
     for name, o, art, x, y, b, c in (("Wing", WING, wing(), 91, 148, 75, 34), ("Tail wing", TAIL, tail(), 232, 62, 36, 24)):
         w = Part(g, name); w.face(o, art, place(x, y)); w.face(o, art, place(x, y, math.pi)); w.folds.append(((x - b, y), (x + b, y)))
+        if b == 36: w.cuts.append(((x - 16.5, y + 17), (x + 16.5, y + 17))); g.note(x, y + 12, "cut: slot for the tree", size=6, align="c", col=(1, 1, 1))
         g.note(x, y - c - 5, f"{name.upper()}: fold in the middle, glue both halves together.", size=8, align="c")
     tower(g, "Santa", 180, 126, SB, SH, santa, 7, hat, HAT); g.note(228, 112, "SANTA", size=8, align="c")
     p = tower(g, "Present", 16, 26, G, GH, gift, 7); x, y = 16 + G, 26 + GH
     p.face(rect(G, G), lid(), place(x, y)); p.folds.append(((x, y), (x + G, y)))
     p.tab((x + G, y), (x + G, y + G), 6, 3, 3); p.tab((x + G, y + G), (x, y + G), 6, 3, 3); p.tab((x, y + G), (x, y), 6, 3, 3)
     g.note(112, 70, "PRESENT: this is the stand.", size=8)
+    mc.rolled(out, "Tube", 4)
     return out
 
 def draw_model(pen, X, Y, S):
@@ -171,13 +178,12 @@ def draw_model(pen, X, Y, S):
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "christmas-plane", "Santa's Red-Nose Plane", RED
     mc.SUBTITLE, mc.SIZE_NOTE = "A Christmas plane for children to print, cut, fold and glue", "Finished size: about 12 cm long, 15 cm wide and 12 cm tall."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = "a round pencil to roll the tube on"; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:3] + [
-        ("Propeller:", "to make it turn, ask an adult to push a split pin through the two small crosses, on the propeller and on the face. No pin? Just glue it on."),
-        ("Body:", "fold it into a box and glue the flaps inside. Glue the red nose on the middle of the propeller."),
-        ("Wings:", "fold both wings in the middle and glue the halves together. Glue the big one under the body and the small one on top at the back. Round corners point to the face."),
-        ("Antlers and tree:", "glue each pair back to back, but not the flaps. Fold the flaps outwards. Glue the antlers above the face and the tree on the small wing."),
-        ("Santa:", "fold him into a box, close his hat one flap at a time and glue him on top."),
-        ("Present:", "close the box and glue it under the big wing as a stand."),
+        ("Propeller:", "glue the two propellers back to back. Roll the tube round a pencil, glue it, and fold the flaps on one end open like a flower. Glue them on the propeller. Push the tube through the round hole in the face. Inside, fold the other flaps open and glue the disc on them, not on the face: now it turns!"),
+        ("Antlers and tree:", "glue each pair back to back, but not the flaps. Push the flaps of the antlers through the slot in the body and glue them flat inside."),
+        ("Body:", "fold it into a box and glue the flaps inside. Glue the red nose on the propeller."),
+        ("Wings:", "fold both wings double and glue them. Cut the slot in the small one, push the tree through and glue its flaps flat underneath. Glue the wings on their marks, round corners to the face."),
+        ("Santa and present:", "fold them into boxes. Close the hat one flap at a time. Glue Santa on his mark and the present under the big wing, as a stand."),
     ]
     mc.main()

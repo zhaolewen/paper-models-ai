@@ -14,6 +14,7 @@ RED, WHITE, NAVY, WOOD, WOOD2, SUN, AQUA, SKY, INK = "#D64B3F", "#FFFFFF", "#244
 BOTTOM = [(-70, 0), (-10, -22), (70, -22), (70, 22), (-10, 22)]
 H, FLARE = 24, 6
 MAST_X, FOOT = -14, 20                            # mast place, sail height above the deck
+MAST = 5                                          # square paper mast
 SAIL = [(-50, 0), (72, 0), (3, 128), (-3, 128), (-5, 100)]
 CX, CL, CW, CH = 0, 40, 26, 13                    # cabin: front x, length, width, height
 
@@ -61,8 +62,8 @@ def planks(pts, y0, y1):
 def deck_art():
     a = [P(DECK, WOOD, stroke=None)] + planks(DECK, -22.4, 23) + [P(grow(DECK, -2.5), None, stroke=WOOD2, w=.4)]
     a.append(box_(CX, -CW / 2, CX + CL, CW / 2, WHITE)); a.append(box_(52, -14, 66, 14, WOOD2))
-    return a + [P(circle(MAST_X, 0, 4), WHITE), P(circle(MAST_X, 0, 1.5), NAVY)]
-def bottom_art(): return [P(BOTTOM, NAVY, stroke=None), P([(-50, 0), (-8, -5), (60, -5), (60, 5), (-8, 5)], RED), P(circle(MAST_X, 0, 1.2), WHITE)]
+    return a + [box_(MAST_X - 5, -5, MAST_X + 5, 5, WHITE)]
+def bottom_art(): return [P(BOTTOM, NAVY, stroke=None), P([(-50, 0), (-8, -5), (60, -5), (60, 5), (-8, 5)], RED), box_(MAST_X - MAST / 2 - 5, -MAST / 2, MAST_X + MAST / 2 + 5, MAST / 2, WHITE), box_(MAST_X - MAST / 2, -MAST / 2 - 5, MAST_X + MAST / 2, MAST / 2 + 5, WHITE)]
 
 def cab_side(L, long):
     a = [box_(0, 0, L, CH, WHITE, stroke=None), box_(0, CH - 2.5, L, CH, AQUA)]
@@ -109,16 +110,19 @@ def chain(page, name, ids, x, y):
         if n: p.folds.append((q[0], q[3]))
     p.tab(q[1], q[2], 7, 3, 3); return p
 
+def hole(p, f):
+    q = MAST / 2 + .3; c = [f(MAST_X + a * q, b * q) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]; p.cuts += list(zip(c, c[1:]))
+
 def build():
     out = []
     g = Page("Hull"); out.append(g)
     chain(g, "Side A", (0, 1, 2), 20, 135); g.note(20, 191, "HULL SIDE A (with the stern)", size=8)
     chain(g, "Side B", (3, 4), 20, 82); g.note(20, 125, "HULL SIDE B", size=8)
-    b = Part(g, "Bottom"); b.face(BOTTOM, bottom_art(), place(92, 38)); g.note(170, 37, "BOTTOM of the hull", size=8)
+    b = Part(g, "Bottom"); b.face(BOTTOM, bottom_art(), place(92, 38)); hole(b, place(92, 38)); g.note(170, 37, "BOTTOM of the hull", size=8)
 
     g = Page("Deck, cabin and lifebuoys"); out.append(g)
-    d = Part(g, "Deck"); d.face(DECK, deck_art(), place(110, 160)); f = place(110, 160)
-    g.note(*f(CX + CL / 2, -1), "CABIN", size=7, align="c"); g.note(*f(MAST_X, 6), "mast", size=7, align="c"); g.note(22, 192, "DECK", size=8)
+    d = Part(g, "Deck"); d.face(DECK, deck_art(), place(110, 160)); f = place(110, 160); hole(d, f)
+    g.note(*f(CX + CL / 2, -1), "CABIN", size=7, align="c"); g.note(*f(MAST_X, 7), "mast", size=7, align="c"); g.note(22, 192, "DECK", size=8)
     c = Part(g, "Cabin"); x, y = 60, 60; c.face(ROOF, roof(), place(x, y))
     for k, (L, D) in enumerate(((CL, CW), (CW, CL)) * 2):
         q = place(x + CL / 2, y + CW / 2, k * math.pi / 2); m = lambda a, b, q=q, L=L, D=D: q(a - L / 2, b - D / 2 - CH)
@@ -135,16 +139,21 @@ def build():
         r.face(ring, art + [P(circle(x, y, 4.5), SKY)], lambda a, b: (a, b))
     g.note(202, 58, "LIFEBUOYS x 4: glue them where you like.", size=8, align="c")
 
-    g = Page("Sails and flag"); out.append(g)
+    g = Page("Sails, mast and flag"); out.append(g)
     for k, (cx, s) in enumerate(((68, 1), (229, -1))):
         p = Part(g, f"Sail {k+1}"); p.face(SAIL, sail_art(), lambda a, b, cx=cx, s=s: (cx + s * a, 64 + b))
         g.note(cx, 57, f"SAIL {'left' if k == 0 else 'right'} side", size=8, align="c")
-    p = Part(g, "Flag"); x, y = 60, 30
+    p = Part(g, "Flag"); x, y = 246, 27
     for s in (-1, 1):
         o = [(0, -7), (s * 24, 0), (0, 7)]; p.face(o, [P(o, RED, stroke=None), P(circle(s * 7, 0, 2.6), SUN)], place(x, y))
     p.folds.append(((x, y - 7), (x, y + 7)))
-    g.note(92, 33, "FLAG: fold it around the top of the mast and glue.", size=8)
-    g.note(92, 27, "MAST: a wooden skewer, 19 cm long, without the sharp tip. Glue it between the two sails.", size=8)
+    g.note(246, 13, "FLAG: fold it around the top of the mast and glue.", size=8, align="c")
+    m = Part(g, "Mast"); x, y, n = 20, 14, H + FOOT + 146
+    for i in range(4):
+        m.face([(0, 0), (n, 0), (n, MAST), (0, MAST)], [box_(0, 0, n, MAST, WOOD2, stroke=None)], place(x, y + i * MAST))
+        if i: m.folds.append(((x, y + i * MAST), (x + n, y + i * MAST)))
+        m.tab((x, y + (i + 1) * MAST), (x, y + i * MAST), 5, .4, .4)
+    m.tab((x + n, y + 4 * MAST), (x, y + 4 * MAST), 4.5, 1, 1); g.note(14, 42, "MAST: fold it into a long square tube and glue it. The four small flaps are the foot.", size=8)
     return out
 
 def draw_model(pen, X, Y, S):
@@ -156,20 +165,20 @@ def draw_model(pen, X, Y, S):
     for o, u, L, lg in (((CX, -b), (1, 0, 0), CL, 1), ((a, -b), (0, 1, 0), CW, 0), ((a, b), (-1, 0, 0), CL, 1), ((CX, b), (0, -1, 0), CW, 0)):
         s.face((*o, H), u, up, [(0, 0), (L, 0), (L, CH), (0, CH)], cab_side(L, lg))
     s.face((CX, -b, H + CH), (1, 0, 0), (0, 1, 0), ROOF, roof())
-    z = H + FOOT; s.line((MAST_X, 0, H), (MAST_X, 0, z + 146), WOOD2, 1)
+    z = H + FOOT; s.line((MAST_X, 0, H), (MAST_X, 0, z + 146), WOOD2, MAST * .84)
     s.face((MAST_X, 0, z), (1, 0, 0), up, SAIL, sail_art())
     o = [(0, 131), (24, 138), (0, 145)]; s.face((MAST_X, 0, z), (1, 0, 0), up, o, [P(o, RED), P(circle(7, 138, 2.6), SUN)])
 
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "sailing-boat", "Sunny Gull", NAVY
     mc.SUBTITLE, mc.SIZE_NOTE = "A sailing boat to print, cut, fold and glue", "Finished size: about 16 cm long and 19 cm tall. For the shelf, not for water."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = ""; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:3] + [
         ("Hull:", "glue side A and side B together at the stern and at the pointed bow. Fold all the other flaps in."),
-        ("Bottom:", "put glue on the lower flaps and glue on the bottom."),
-        ("Deck:", "an adult makes a small hole at the mast mark. Then glue the deck on the upper flaps."),
+        ("Bottom and deck:", "first an adult cuts out the two square holes. Glue the bottom on the lower flaps and the deck on the upper flaps."),
         ("Cabin:", "fold it into a box and glue it on its white mark, behind the mast."),
-        ("Sails:", "put the skewer on the brown strip of one sail, with 4.5 cm free at the bottom. Glue the other sail on top. Add the flag."),
-        ("Finish:", "push the mast through the hole down to the bottom, with a drop of glue. Add the lifebuoys."),
+        ("Mast:", "fold and glue the long tube. Push it up from below, through both holes. Glue its four small flaps under the boat, on the white cross."),
+        ("Sails:", "glue the brown strip of each sail on the mast, one sail on each side, 2 cm above the deck. Glue the edges of the sails together."),
+        ("Finish:", "fold the flag around the top of the mast. Glue the lifebuoys where you like."),
     ]
     mc.main()

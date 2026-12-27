@@ -34,6 +34,14 @@ Use these when designing any new model.
 - Mirrors and other small parts: a hole with flaps that open behind it, not flaps on the surface.
 - Close the body from below, with the last glue flaps under the floor and in the wheel openings, where a finger can press them.
 
+**Doors and lids** (from design, not yet tested)
+- Make a door or lid of two layers, folded over at one edge. Then the inside is printed too.
+- Let it lie on the body and cover the edge of the opening by about 2 mm. Then it can't fall in, and small errors don't show.
+- One fold is the hinge: its flap goes through the opening and is glued on the inside. The hinge must be one straight line, so keep that part of the body flat.
+- Narrow pillars round an opening get a second layer inside. Glue it over the hinge flap, so that it holds the hinge too.
+- Give wheel arches an inner wall. Otherwise you can look straight through the car.
+- Test doors against the thin body panels too, not only against closed boxes, and try a pose that must fail.
+
 **Moving joints**
 - A tube glued only at the edge of a hole, or a cap glued only on the end of a tube, falls off (learned from building Pip). Give the tube flaps on its ends that fold open like a flower, and glue those.
 - Make a tube a few mm longer than the parts on it, so that the glue of the cap can't reach the part that must turn.
@@ -57,6 +65,10 @@ From design, not yet tested:
 - Check the steering at large angles: the corners of the fork can hit the down tube.
 - The point of balance must lie well inside the part that carries the bike.
 
+**Bases and stands** (from design, not yet tested)
+- A base doesn't need cardboard: fold its edges down like a lid, and glue two folded square tubes under it.
+- A mast: a folded square tube that goes through two holes, with its foot flaps glued on the outside, where you can see the mark.
+
 **Closing the model**
 - Plan how the last part is closed. If you can't reach inside any more, make it a plug that slides in.
 - No sticky tape. If a joint seems to need tape, the joint must be designed better.
@@ -70,6 +82,43 @@ From design, not yet tested:
 - Strong parts can be made by folding printing paper into many layers and gluing them.
 
 ## Build log
+
+### Wedge Pickup, version 2 (designed 2026-12-27, not built yet)
+
+Version 1 was never built. Version 2 uses the way of building of the Electric Crossover: front doors, a front lid with a tray, and a cabin.
+
+Things to check in the first build:
+- Does the pillar inside the door opening make the narrow frame stiff, and does it hold the hinge flap well?
+- Can the cabin be pushed in from below, in front of the load bed?
+- Do the paper hinges of the doors, lids and tailgate last when they are opened many times?
+- Do the inner walls of the wheel arches stay away from the wheels?
+
+### Electric Crossover, version 2 (designed 2026-12-27, not built yet)
+
+Version 1 was never built. Version 2 has a second layer inside the pillars, and an inner wall in every wheel arch.
+
+Things to check in the first build:
+- Do the doors keep their bend at the window line, and do they stay closed?
+- Does the second layer make the narrow frame round the door openings (about 5 mm) strong enough before the roof is glued on?
+- Can the cabin be pushed into the body from below, past the glue flaps of the wheel arches?
+- Do the paper hinges last when the doors are opened many times?
+- Are the smallest parts (screen, steering column, mirrors) still pleasant to make on 160 g paper?
+
+### Giant Mining Truck, first version (designed 2026-12-27, not built yet)
+
+Things to check in the first build:
+- Can the flaps of the axles be folded open inside the hollow wheels, and do the wheels run straight?
+- Mining truck: does the toothpick hold the dump body at 45 degrees, and does the truck stand firmly then? By calculation it does, without clay.
+- Mining truck: is the double wall of the dump body stiff enough?
+
+### Nine children's models, version 2 (designed 2026-12-27, not built yet)
+
+Version 1 needed skewers, cardboard, a coin or a split pin. Now they are made of 160 g paper, with only toothpicks or thread where needed. Things to check in the first build:
+- Castle, palaces and sledge: is the base with folded edges and two beams stiff enough?
+- Minty Roller: do the paper axles turn easily in the square pipes?
+- Sunny Gull: does the folded mast stay straight between the sails?
+- Red-Nose Plane: does the propeller turn on its short tube?
+- Orange Comet Jet and Red-Nose Plane: can children push the flaps of the fin, tree and antlers through the slots?
 
 ### Road Bike and Triathlon Bike, first versions (designed 2026-12-26, not built yet)
 

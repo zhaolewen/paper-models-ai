@@ -14,7 +14,7 @@ from shapely.geometry import MultiPoint
 MINT, MINT2, CREAM, CORAL, GLASS, TYRE, GREY, LAMP, WHITE, INK = "#79CDB0", "#3E9C80", "#FBF3DF", "#EE6C5B", "#BFE3F0", "#3A3D46", "#C9CDD2", "#FBD65C", "#FFFFFF", "#33413F"
 L, W, H = 130, 50, 24                              # body
 AX = (27, 103)                                     # axle places, from the front
-R, TUBE, TUBE_L, TH = 15, 5, 56, 4                 # wheel radius, square axle tube, its length, wheel thickness
+R, TUBE, TUBE_L, TH = 15, 9.6, 56, 1               # wheel radius, square axle pipe, its length, wheel thickness
 Z = R + TUBE / 2                                   # height of the car's underside: tube sits on top of the axle
 C0, CL, CW, CH, CF, CB, CS = 36, 72, 44, 24, 16, 10, 4   # cabin: front x, base length/width, height, slopes front/back/side
 TL, TW = CL - CF - CB, CW - 2 * CS
@@ -66,12 +66,13 @@ def roof_art(): return [P(rect(TL, TW), CREAM, stroke=None), box_(0, 15, TL, 21,
 
 def wheel(outer):
     a = [P(circle(0, 0, R, 60), TYRE, stroke=None)]
+    if outer is None: return a + [P(circle(0, 0, 5), WHITE)]
     if outer:
         a += [P(circle(0, 0, 10), CREAM), P(circle(0, 0, 8.2), CORAL)]
         for k in range(5):
             t = 2 * math.pi * k / 5; a.append(P(circle(5.4 * math.cos(t), 5.4 * math.sin(t), 1.5, 16), CREAM))
-    else: a.append(P(circle(0, 0, 8), GREY))
-    return a + [P(circle(0, 0, 1.6, 20), WHITE)]
+    else: a += [P(circle(0, 0, 9), GREY), P(circle(0, 0, 4.2), None)]     # place of the axle
+    return a
 
 def cross_net(page, name, x, y, w, h, top, walls, tab):
     """box without a bottom: lid in the middle, walls fold down. walls: (outline, art, left top inset, height)"""
@@ -84,30 +85,25 @@ def cross_net(page, name, x, y, w, h, top, walls, tab):
 
 def build():
     out = []
-    g = Page("Body, underside and axle tubes"); out.append(g)
+    g = Page("Body, underside, pipes and an axle"); out.append(g)
     cross_net(g, "Body", 42, 118, L, W, top_art(), [(rect(L, H), side_art(True), 0, H), (rect(W, H), back_art(), 0, H), (rect(L, H), side_art(False), 0, H), (rect(W, H), front_art(), 0, H)], 6)
     g.note(42 + C0 + CL / 2, 142, "CABIN", size=8, align="c"); g.note(14, 188, "BODY", size=8)
     u = Part(g, "Underside"); u.face(rect(L, W), under_art(), place(42, 20)); g.note(107, 44, "UNDERSIDE", size=8, align="c")
-    g.note(107, 38, "axle tubes go on the two white strips", size=7, align="c")
+    g.note(107, 38, "square pipes go on the two white strips", size=7, align="c")
     for k in range(2):
-        t = Part(g, f"Tube {k+1}"); x, y = 220, 140 - 45 * k
+        t = Part(g, f"Pipe {k+1}"); x, y = 220, 142 - 50 * k
         for i in range(4):
             t.face(rect(TUBE_L, TUBE), [P(rect(TUBE_L, TUBE), GREY, stroke=None)], place(x, y + i * TUBE))
             if i: t.folds.append(((x, y + i * TUBE), (x + TUBE_L, y + i * TUBE)))
-        t.tab((x + TUBE_L, y + 4 * TUBE), (x, y + 4 * TUBE), 4.5, .5, .5); g.note(x + 28, y - 6, f"AXLE TUBE {k+1}", size=8, align="c")
-    for i, s in enumerate(("Fold each tube into a long square", "pipe and glue it. A skewer must", "spin easily inside.")): g.note(248, 75 - 5 * i, s, size=8, align="c")
+        t.tab((x + TUBE_L, y + 4 * TUBE), (x, y + 4 * TUBE), 4.5, .5, .5); g.note(x + 28, y - 6, f"SQUARE PIPE {k+1}", size=8, align="c")
 
-    g = Page("Cabin and wheels"); out.append(g)
+    g = Page("Cabin, wheels and an axle"); out.append(g)
     walls = [(cab(k)[0], cab_art(k), cab(k)[1], cab(k)[2]) for k in range(4)]
     cross_net(g, "Cabin", 58, 116, TL, TW, roof_art(), walls, 6); g.note(14, 188, "CABIN: fold the walls down, glue the corners.", size=8)
-    for k in range(8):
-        x, y = 160 + 35 * (k % 4), 160 - 40 * (k // 4); d = Part(g, f"Wheel {k+1}"); d.face(circle(0, 0, R, 60), wheel(k < 4), place(x, y))
-    g.note(212, 180, "WHEELS, outside x 4", size=8, align="c"); g.note(212, 99, "WHEELS, inside x 4", size=8, align="c")
-    for i, s in enumerate(("You also need:", "- 2 wooden skewers (3 mm thick), each cut to 7 cm by an adult",
-                           "- thick cardboard, 3 to 4 mm: cut 4 circles as big as the wheels",
-                           "Each wheel is a sandwich: outside, cardboard, inside. Glue it, press it flat, then make a hole in the exact middle.",
-                           "Glue the wheels to the skewers, but never put glue on the tubes: the skewers must turn freely.")):
-        g.note(20, 48 - 6 * i, s, size=9, font="Helvetica-Bold" if i == 0 else "Helvetica")
+    for k in range(16):                            # four layers for every wheel
+        x, y = 163 + 34 * (k % 4), 176 - 38 * (k // 4); d = Part(g, f"Wheel {k+1}"); d.face(circle(0, 0, R, 60), wheel((True, None, None, False)[k // 4]), place(x, y))
+        if k % 4 == 0: g.note(214, y - 20, ("WHEELS, outside", "WHEELS, middle", "WHEELS, middle", "WHEELS, inside")[k // 4], size=8, align="c")
+    for k in (1, 2): mc.rolled(out[::-1], f"Axle {k}", TUBE_L + 2)
     return out
 
 def draw_model(pen, X, Y, S):
@@ -117,7 +113,7 @@ def draw_model(pen, X, Y, S):
         pts = [s.pt((x + a, y, R + b)) for y in (y0, y1) for a, b in c]
         pen.art([P(list(MultiPoint(pts).convex_hull.exterior.coords), TYRE)], lambda a, b: (a, b), .8)
         if front:
-            s.face((x, y0, R), X1, up, c, wheel(True)); s.line((x, y0, R), (x, y0 - 2, R), "#C89B62", 2.2)
+            s.face((x, y0, R), X1, up, c, wheel(True))
     y = TUBE_L / 2 + .5
     for a in AX[::-1]: tyre(m + a, y, y + TH, False)
     for a in AX[::-1]: s.line((m + a, y, R), (m + a, -y, R), GREY, TUBE * 1.0)
@@ -134,13 +130,13 @@ def draw_model(pen, X, Y, S):
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "rolling-car", "Minty Roller", MINT2
     mc.SUBTITLE, mc.SIZE_NOTE = "A car with turning wheels to print, cut, fold and glue", "Finished size: about 13 cm long, 7 cm wide and 7 cm tall."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = "a round pencil to roll the axles on"; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:3] + [
         ("Body:", "fold the four sides down and glue the corners. Fold the bottom flaps in and glue on the underside, white strips outside."),
         ("Cabin:", "make it the same way and glue it on the white mark, long slope to the front."),
-        ("Tubes:", "fold and glue the two axle tubes. Glue them across the white strips. They stick out 3 mm on each side."),
-        ("Wheels:", "glue each wheel as a sandwich with cardboard in the middle. Make a hole in the exact centre."),
-        ("Axles:", "glue a wheel on one end of a skewer. Slide the skewer through the tube, then glue on the second wheel."),
-        ("Drive!", "let the glue dry well, then give the car a push."),
+        ("Pipes:", "fold and glue the two square pipes. Glue them across the white strips. They stick out 3 mm on each side."),
+        ("Wheels:", "glue four circles on each other for every wheel: outside, two middle ones, inside. Press them flat under a book."),
+        ("Axles:", "snip between the small flaps. Roll each axle round a pencil, print outside, and glue the end. Push it through its pipe, without glue. Fold the flaps open like a flower and glue a wheel on them, in the middle."),
+        ("Drive!", "let the glue dry, then give the car a push."),
     ]
     mc.main()

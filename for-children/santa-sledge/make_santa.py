@@ -53,6 +53,9 @@ def santa(k):
     elif k == 2:
         a.append(P([(0, 54), (w, 54), (w, 42)] + wave(w, 0, 42, 2, 4)[1:], WHITE))
     else:
+        c_, s_ = math.cos(.3), math.sin(.3); from shapely.geometry import Polygon, box
+        q = Polygon([(x * c_ - y * s_ - 13, 27 + x * s_ + y * c_) for x, y in ARM]).intersection(box(0, 0, w, BH)); q = [(x if k == 1 else w - x, y) for x, y in q.exterior.coords]
+        a.append(P(q[:-1], WHITE))                 # place of the arm
         near = [(0, 54), (w, 54), (w, 42), (20, 38), (8, 38), (0, 42)]
         a.append(P(near, WHITE))
     return a + [box_(0, 54, w, BH, WHITE)]
@@ -83,14 +86,14 @@ def head_art():
     a = [P(HEAD, BROWN, stroke=None), P([(15, 26), (21, 33), (20, 40), (16, 39), (13, 33), (13, 44), (8, 44), (7, 32), (0, 28), (6, 27)], GOLD)]
     return a + [P([(0, 4), (13.3, 4), (13.7, 9), (0, 9)], GREEN), P([(27, 17), (25.9, 19.5), (22.5, 18), (24, 13.8)], BLACK), P(circle(15.5, 21, 1.3), BLACK), P([(2, 21), (8, 24), (7, 18)], BROWN2)]
 
-PLATE = [(-100, -34), (-90, -44), (-40, -40), (10, -45), (60, -41), (102, -45), (112, -30), (108, 10), (112, 34), (98, 45), (50, 40), (0, 45), (-50, 40), (-92, 44), (-103, 25), (-98, 0)]
+PLATE = [(-86, -36), (98, -36), (106, -26), (106, 27), (98, 37), (-86, 37), (-94, 27), (-94, -26)]; RIM = 6
 def plate_art():
     a = [P(PLATE, SNOW, stroke=None)]
     for s in (-1, 1): a.append(box_(0, s * 17 - 1.5, 92, s * 17 + 1.5, WHITE))
     for s in (-1, 1):
         for x in (0, 36):
             for e in (-1, 1): a.append(box_(DX + x, s * DY + e * DW / 2 - 1.5, DX + x + 8, s * DY + e * DW / 2 + 1.5, WHITE))
-    return a + [st(x, y, r, WHITE) for x, y, r in ((-14, 34, 4), (-15, -34, 4), (100, 0, 4), (45, 0, 5), (-90, 0, 3), (40, 32, 3), (60, -32, 3))]
+    return a + [st(x, y, r, WHITE) for x, y, r in ((-14, 29, 4), (-15, -28, 4), (99, 0, 4), (45, 0, 5), (-86, 0, 3), (40, 29, 3), (60, -28, 3))]
 
 def tower(page, name, x, y, w, h, art, tab, tip=None, s=0):
     p = Part(page, name)
@@ -141,6 +144,7 @@ def build():
         d.face(rect(DL, DW), deer_top(), place(x, y))
         d.face(DEER, flip(deer_side(), DL), place(x + DL, y + DW, 0, DL, 0) if False else place(x + DL, y + DW + DH, math.pi))
         d.face(DEER, deer_side(), place(x, y - DH))
+        d.cuts.append(((x + .8, y + DW / 2), (x + 14.2, y + DW / 2)))
         d.folds += [((x, y), (x + DL, y)), ((x, y + DW), (x + DL, y + DW))]
         for f, t in ((place(x - DB, y + DW, -math.pi / 2), 0), (place(x + DL + DB, y, math.pi / 2), 1)):
             d.face(rect(DW, DB), deer_end(t), f); d.folds.append((f(DW, DB), f(0, DB)))
@@ -152,12 +156,15 @@ def build():
         h.folds.append(((hx, hy), (hx, hy + 28)))
         g.note(hx, hy - 11, f"HEAD {k+1}", size=8, align="c")
     g.note(256, 52, "HEADS: fold in the middle, glue", size=8, align="c"); g.note(256, 47, "together, flaps outwards.", size=8, align="c")
-    s = Part(g, "Snow"); s.face(PLATE, plate_art(), place(111, 54)); g.note(156, 65, "SLEDGE", size=7, align="c"); g.note(57, 53, "REINDEER", size=7, align="c")
+    mc.base(g, PLATE, RIM, plate_art(), WHITE, place(108, 50)); g.note(153, 60, "SLEDGE", size=7, align="c"); g.note(54, 49, "REINDEER", size=7, align="c")
+    for k in (1, 2): mc.beam(out[::-1], f"Beam {k}", 130, RIM)
     return out
 
 def draw_model(pen, X, Y, S):
     s = Scene(pen, X - 7, Y - 2, .76, 52, INK); up, X1, Y1 = (0, 0, 1), (1, 0, 0), (0, 1, 0)
     s.face((0, 0, 0), X1, Y1, PLATE, plate_art())
+    for p, q in zip(PLATE, PLATE[1:] + PLATE[:1]):
+        n = math.dist(p, q); s.face((*p, -RIM), ((q[0] - p[0]) / n, (q[1] - p[1]) / n, 0), up, rect(n, RIM), [P(rect(n, RIM), WHITE)])
     for y in (17, -17): s.face((0, y, 0), X1, up, RUN, run_art())
     z, a = RH, SW / 2
     s.face((0, -a, z), X1, Y1, rect(SL, SW), [P(rect(SL, SW), WHITE)])
@@ -186,13 +193,13 @@ def draw_model(pen, X, Y, S):
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "santa-sledge", "Santa's Starlight Sledge", RED
     mc.SUBTITLE, mc.SIZE_NOTE = "A Christmas model to print, cut, fold and glue", "Finished size: about 21 cm long and 11 cm tall."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = "30 cm of thread"; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:3] + [
         ("Sledge:", "fold up the four sides and glue the flaps inside. Glue the two runners under it, curls to the front (the low end)."),
-        ("Santa:", "fold him into a box, glue the long flap, then close his hat, one small flap at a time. Glue on his arms."),
+        ("Santa:", "fold him into a box, glue the long flap, then close his hat, one small flap at a time. Glue his arms on the marks."),
         ("Load up:", "make the sack the same way, and the present. Glue the sack at the back, Santa in the middle and the present in front."),
-        ("Reindeer:", "fold the sides down and glue the front and back flaps inside. Glue the head on top, above the white chest."),
-        ("Snow:", "glue it on cardboard, then put the sledge and the reindeer on their marks."),
+        ("Reindeer:", "fold the sides down and glue the front and back flaps inside. Cut the slot in the back, push the flaps of the head through it and glue them flat underneath, nose to the front."),
+        ("Snow:", "fold its edges down. Fold the two beams into square tubes and glue them under it. Glue the sledge and the reindeer on their marks."),
         ("Reins:", "tie or glue some thread from Santa's mittens to the reindeer."),
     ]
     mc.main()

@@ -33,6 +33,9 @@ These models were designed with the help of AI (Claude). Many have not been test
 
 | | Model | Print |
 |---|---|---|
+| <img src="for-adults/electric-crossover/cover.png" width="260" alt="Electric Crossover"> | **Electric Crossover**, inspired by the Tesla Model Y<br>the front doors, the front lid and the tailgate open, the wheels turn | [coloured](for-adults/electric-crossover/electric-crossover-coloured.pdf) · [to colour in](for-adults/electric-crossover/electric-crossover-to-colour-in.pdf) |
+| <img src="for-adults/mining-truck/cover.png" width="260" alt="Giant Mining Truck"> | **Giant Mining Truck**, inspired by the Caterpillar 797F<br>the dump body tips up, the wheels turn | [coloured](for-adults/mining-truck/mining-truck-coloured.pdf) · [to colour in](for-adults/mining-truck/mining-truck-to-colour-in.pdf) |
+| <img src="for-adults/wedge-pickup/cover.png" width="260" alt="Wedge Pickup"> | **Wedge Pickup**, inspired by the Tesla Cybertruck<br>the front doors, the front lid, the load bed and the tailgate open, the wheels turn | [coloured](for-adults/wedge-pickup/wedge-pickup-coloured.pdf) · [to colour in](for-adults/wedge-pickup/wedge-pickup-to-colour-in.pdf) |
 | <img src="for-adults/road-bike/cover.png" width="260" alt="Road Bike"> | **Road Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/road-bike/road-bike-coloured.pdf) · [to colour in](for-adults/road-bike/road-bike-to-colour-in.pdf) |
 | <img src="for-adults/triathlon-bike/cover.png" width="260" alt="Triathlon Bike"> | **Triathlon Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/triathlon-bike/triathlon-bike-coloured.pdf) · [to colour in](for-adults/triathlon-bike/triathlon-bike-to-colour-in.pdf) |
 | <img src="for-adults/ladder-truck/cover.png" width="260" alt="Ladder Truck"> | **Ladder Truck**<br>the ladder turns, lifts and slides out, the wheels roll | [coloured](for-adults/ladder-truck/ladder-truck-coloured.pdf) · [to colour in](for-adults/ladder-truck/ladder-truck-to-colour-in.pdf) |
@@ -64,4 +67,4 @@ Everything here, models and scripts, is under [CC BY-NC-SA 4.0](LICENSE): you ma
 
 Credit: "Paper models by zhaolewen", with a link to this page.
 
-Some models are inspired by real aircraft and cars. Their names appear only to say so. This project is not connected with, or approved by, their makers.
+Some models are inspired by real aircraft, cars and trucks. Their names appear only to say so. This project is not connected with, or approved by, their makers.

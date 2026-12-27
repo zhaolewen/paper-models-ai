@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "shared"))
 from scene import *
 
-CREAM, TEAL, ORANGE, YELLOW, DARK, GLASS, INK = "#F6F1E4", "#1F7A8C", "#F07F2E", "#F9C846", "#2B3A4A", "#A9DDEB", "#2B3A4A"
+CREAM, TEAL, ORANGE, YELLOW, DARK, GLASS, WHITE_, INK = "#F6F1E4", "#1F7A8C", "#F07F2E", "#F9C846", "#2B3A4A", "#A9DDEB", "#FFFFFF", "#2B3A4A"
 W, LEN, NOSE = 22, 110, 50
 SL = math.hypot(NOSE, W / 2)                       # nose triangle height
 WING = [(-80, 0), (80, 0), (80, 14), (24, 54), (11, 78), (-11, 78), (-24, 54), (-80, 14)]
@@ -18,7 +18,7 @@ TAIL = [(-42, 0), (42, 0), (42, 9), (11, 26), (-11, 26), (-42, 9)]
 WING_Y, TAIL_Y = 28, -1
 FIN = [(0, 0), (40, 0), (15, 38), (0, 38)]         # x=0 is the rear edge
 CB, CL, CA, CH, CAN_Y = 16, 46, 28, 12, 60         # canopy: width, length, apex position, height
-BASE, SIDE, TOP, SW = 60, 50, 20, 24               # display stand
+BASE, SIDE, TOP, SW = 60, 50, 20, 40               # display stand
 
 def P(pts, fill=None, **k): return poly(pts, fill=fill, **{"stroke": INK, **k})
 def box_(x0, y0, x1, y1, fill, **k): return P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fill, **k)
@@ -35,9 +35,9 @@ def body(i):
         a.append(P(q((7, 80), (17, 74), (17, 88), (7, 94)), DARK))      # air intake
         for y in (24, 38, 52): a.append(P(q((3, y), (6, y), (6, y + 8), (3, y + 8)), YELLOW))
     elif i == 1:
-        a.append(P([(8, 11), (14, 11), (14, 56), (8, 56)], TEAL))
+        a += [P([(8, 11), (14, 11), (14, 56), (8, 56)], TEAL), box_(W / 2 - CB / 2, CAN_Y, W / 2 + CB / 2, CAN_Y + CL, WHITE_)]
     else:
-        a.append(P([(W / 2, 90), (15, 80), (W / 2, 84), (7, 80)], YELLOW))
+        a += [box_(0, WING_Y, W, WING_Y + 78, WHITE_), box_(0, 0, W, 25, WHITE_)]          # places of the wings
     return a
 
 TIP = [(0, 0), (W, 0), (W / 2, SL)]
@@ -59,7 +59,7 @@ def wing(top):
         a.append(P(q((58, 5), (62, 5), (62, 26.86), (58, 29.71)), YELLOW))
         a.append(P(q((11, 69), (11, 78), (24, 54), (62, 26.86), (58, 24), (20, 50)), TEAL))
         a += comet(s * 40, 25, 5.5) if top else [P(circle(s * 40, 20, 6), YELLOW), P(circle(s * 40, 20, 3), ORANGE)]
-    return a + [box_(-11, 0, 11, 78, "#FFFFFF")]
+    return a + [box_(-11, 0, 11, 78, WHITE_)] + ([] if top else [box_(-11, 20, 11, 40, None)])
 
 def tail():
     a = [P(TAIL, CREAM, stroke=None)]
@@ -100,10 +100,11 @@ def build():
     x, y = X0 + W, Y0 - W
     p.face(CAP, cap(), place(x, y)); p.folds.append(((x, Y0), (x + W, Y0)))
     p.tab((x, y), (x + W, y), 5, 3, 3); p.tab((x + W, y), (x + W, Y0), 6, 3, 3); p.tab((x, Y0), (x, y), 6, 3, 3)
-    g.note(13, 90, "FUSELAGE", size=8, rot=90, align="c")
+    p.cuts.append(((X0 + 1.5 * W, Y0 + 1.5), (X0 + 1.5 * W, Y0 + 42.5))); g.note(X0 + 3.5 * W, Y0 + 66, "WING", size=7, align="c"); g.note(X0 + 3.5 * W, Y0 + 12, "TAIL WING", size=7, align="c"); g.note(X0 + 1.5 * W, Y0 + 82, "COCKPIT", size=7, align="c")
+    g.note(X0 + 1.5 * W + 2.4, Y0 + 29, "cut: slot for the fin", size=6, rot=90, align="c", col=(1, 1, 1)); g.note(13, 90, "FUSELAGE", size=8, rot=90, align="c")
     w = Part(g, "Wing"); wx, wy = 200, 103
     w.face(WING, wing(True), place(wx, wy)); w.face(WING, wing(False), place(wx, wy, math.pi)); w.folds.append(((wx - 80, wy), (wx + 80, wy)))
-    g.note(wx, wy + 40, "FUSELAGE", size=7, align="c", rot=90); g.note(wx, wy - 40, "STAND", size=7, align="c", rot=90)
+    g.note(wx, wy + 40, "FUSELAGE", size=7, align="c", rot=90); g.note(wx, wy - 31, "STAND", size=7, align="c")
     g.note(150, 188, "WING: fold in the middle, glue both halves together.", size=8)
 
     g = Page("Tail, fin, cockpit and stand"); out.append(g)
@@ -135,7 +136,7 @@ def build():
         if k: s.folds.append(((x, y), (x, y + SW)))
         x += L
     s.tab((x, y), (x, y + SW), 8, 3, 3)
-    g.note(38, y + SW + 3, "STAND: fold into a ring and glue. Glue a coin inside the dark part to make it steady.", size=8)
+    g.note(38, y + SW + 3, "STAND: fold into a ring and glue.", size=8)
     return out
 
 def stand(k, L, col):
@@ -166,13 +167,13 @@ def draw_model(pen, X, Y, S):
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "fighter-jet", "Orange Comet Jet", "#D9651A"
     mc.SUBTITLE, mc.SIZE_NOTE = "A fighter jet to print, cut, fold and glue", "Finished size: about 16 cm long and 16 cm wide, on a stand."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = ""; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:3] + [
+        ("Fin:", "glue the halves together, but not the two flaps. Cut the slot in the fuselage. Push the flaps through it and glue them flat on the inside, straight edge to the rear."),
         ("Fuselage:", "fold it into a long box and glue the long flap. Close the pointed nose, one small flap at a time. Close the back with the square engine."),
         ("Wings:", "fold the wing and the tail wing in the middle and glue the halves together. Press them flat under a book."),
-        ("Put together:", "glue the wing under the fuselage, its long straight edge 3 cm from the back, and the tail wing at the very back. Narrow ends point to the nose."),
-        ("Fin:", "glue the halves together, but not the two flaps. Fold those outwards and glue the fin on top at the back, straight edge to the rear."),
-        ("Cockpit:", "close it, fold the flaps in and glue it on top, near the nose."),
-        ("Stand:", "make the ring and glue its small white top under the wing."),
+        ("Put together:", "glue the wing and the tail wing under the fuselage, on their white marks. Narrow ends point to the nose."),
+        ("Cockpit:", "close it, fold the flaps in and glue it on its white mark, the steep end to the nose." ),
+        ("Stand:", "make the ring and glue its small white top under the wing, on the mark."),
     ]
     mc.main()

@@ -29,7 +29,7 @@ TOW, TOW_H = 26, 70
 TROOF, TROOF_S = 30, 50
 POS = 72                         # corner tower centre distance
 WALL, WALL_H, BATT = 2 * (POS - TOW / 2), 26, 5
-PLATE = 178
+PLATE, RIM = 174, 8                 # base, and its folded edge
 TREE_R, TREE_A, TREE_N = 30, 130, 12
 # ---- colours -----------------------------------------------------------
 STONE, STONE2, SNOW = "#F3E9E4", "#DCCBC8", "#FFFFFF"
@@ -359,12 +359,62 @@ def fan(page, name, ax, ay, n, b, s, art, tab=6, smooth=False):
     return p
 
 
+def base(page, pts, h, art, rim, f, corner=0):
+    """base plate with its edges folded down, like a lid; corner: size of the glue flaps at the corners"""
+    b = Part(page, "Base"); b.face(pts, art, f); n = len(pts)
+    for i in range(n):
+        p, q = pts[i], pts[(i + 1) % n]; L = math.dist(p, q); a = math.atan2(q[1] - p[1], q[0] - p[0]); e = 0 if corner else .4
+        g = lambda x, y, p=p, a=a: f(*place(*p, a)(x, y)); o = [(e, -h), (L - e, -h), (L, 0), (0, 0)]
+        b.face(o, [poly(o, fill=rim, stroke=None)], g); b.folds.append((g(0, 0), g(L, 0)))
+        if corner: b.tab(g(L, -h), g(L, 0), corner, 1, 2)
+    return b
+
+def fit(pages, name, w, h, make):
+    """put an extra part w x h in the first free place on these pages, turned if needed"""
+    for g in pages:
+        used = [p.outline() for p in g.parts]
+        for x, y, s, k in g.notes:
+            t = k.get("size", 8); L = len(s) * t * .19; dx = {"l": 0, "c": -L / 2, "r": -L}[k.get("align", "l")]
+            used.append(box(x - t * .3, y + dx, x + 1, y + dx + L) if k.get("rot") else box(x + dx, y - 1, x + dx + L, y + t * .3))
+        u = unary_union(used).buffer(2.2)
+        for a, b, turn in ((w, h, 0), (h, w, 1)):
+            for y in range(8, int(g.h - 11.1 - b) + 1, 2):
+                for x in range(8, int(g.w - 7.1 - a) + 1, 2):
+                    if not u.intersects(box(x, y, x + a, y + b)):
+                        p = Part(g, name); make(p, place(x + h, y, math.pi / 2) if turn else place(x, y), 90 * turn); return p
+    raise AssertionError((name, "no free place"))
+
+def beam(pages, name, L, h):
+    """square paper tube that makes a base strong; shorter if there is no place for the full length"""
+    def make(p, f, rot):
+        for i in range(4):
+            p.face([(0, 0), (L, 0), (L, h), (0, h)], [rect(0, 0, L, h, fill=SNOW, stroke=None)], lambda x, y, i=i: f(x, y + i * h))
+            if i: p.folds.append((f(0, i * h), f(L, i * h)))
+        p.tab(f(L, 4 * h), f(0, 4 * h), 6, 1, 1); p.page.note(*f(L / 2, h * 1.3), name.upper() + ": fold into a square tube", size=8, align="c", rot=rot)
+    try: return fit(pages, name, L, 4 * h + 6, make)
+    except AssertionError:
+        if L <= 80: raise
+        return beam(pages, name, L - 5, h)
+
+def rolled(pages, name, L, turn=80, d=8.4, n=5, h=4.8):
+    """tube rolled round a pencil; the small flaps on its last turn fold open like a flower"""
+    def make(p, f, rot):
+        g = lambda x, y: f(x + h, y); w = math.pi * d / n
+        p.face([(0, 0), (L, 0), (L, turn), (0, turn)], [rect(0, 0, L, turn, fill=SNOW, stroke=None)], g)
+        for i in range(n):
+            y = turn - (i + 1) * w; p.tab(g(L, y), g(L, y + w), h, .35, .35); p.tab(g(0, y + w), g(0, y), h, .35, .35)
+        p.page.note(*g(L / 2 + 1, turn / 2), name.upper() + ": roll it up this way  > > >", size=min(8, L * 1.6), align="c", rot=rot + 90)
+    return fit(pages, name, L + 2 * h, turn, make)
+
+def ringcut(p, f, x, y, r, n=32):
+    c = [f(x + r * math.cos(2 * math.pi * k / n), y + r * math.sin(2 * math.pi * k / n)) for k in range(n + 1)]; p.cuts += list(zip(c, c[1:]))
+
+
 def build():
     P = []
     # base + trees
     g = Page("Base and trees", 210, 297); P.append(g)
-    b = Part(g, "Base"); f = place((210 - PLATE) / 2, 104)
-    b.face([(0, 0), (PLATE, 0), (PLATE, PLATE), (0, PLATE)], plate_face(), f)
+    f = place((210 - PLATE) / 2, 103); base(g, [(0, 0), (PLATE, 0), (PLATE, PLATE), (0, PLATE)], RIM, plate_face(), GROUND, f, 6)
     c = PLATE / 2
     g.note(*f(c, c + 2), "GREAT HALL", size=9, align="c"); g.note(*f(c, c - 4), "door on this side", size=7, align="c")
     g.note(*f(c, c - 29), "v", size=8, align="c")
@@ -372,7 +422,7 @@ def build():
         for sy in (-1, 1): g.note(*f(c + sx * POS, c + sy * POS - 1), "TOWER", size=7, align="c")
     g.note(*f(c + 32, c - POS + 2), "gate wall", size=7, align="c")
     for k in range(6):
-        fan(g, f"Tree {k+1}", 40 + 64 * (k % 3), 96 - 44 * (k // 3), TREE_N, TB, TS, tree_face(), smooth=True)
+        fan(g, f"Tree {k+1}", 40 + 64 * (k % 3), 92 - 40 * (k // 3), TREE_N, TB, TS, tree_face(), smooth=True)
     g.note(105, 11, "TREES x 6: cut out, roll into a cone, glue the flap inside.", size=8, align="c")
     # hall
     g = Page("Great Hall and roofs"); P.append(g)
@@ -424,6 +474,7 @@ def build():
             q.face(o, [poly(o, fill=BERRY, stroke=None), star(s * 6, 0, 3, fill=GOLD)], place(x, y))
         q.folds.append(((x, y - 7), (x, y + 7)))
     g.note(17, 22, "FLAGS x 5: fold around the top of a toothpick and glue the two halves together.", size=8)
+    for k in (1, 2): beam(P[::-1], f"Beam {k}", 150, RIM)
     return P
 
 
@@ -463,6 +514,7 @@ def draw_model(pen, X, Y, S):
         ring(cx, cy, z, n, b, tri(b, s), lambda i: art, 1, s)
         return z + math.sqrt(s*s - (b / 2 / math.tan(math.pi / n))**2)
     face((-PLATE/2, -PLATE/2, 0), (1, 0, 0), (0, 1, 0), sq(PLATE, PLATE), plate_face())
+    ring(0, 0, -RIM, 4, PLATE, sq(PLATE, RIM), lambda i: [poly(sq(PLATE, RIM), fill=GROUND)])
     def tower(x, y):
         ring(x, y, 0, 4, TOW, sq(TOW, TOW_H), tower_face)
         flag(x, y, pyramid(x, y, TOW_H, 4, TROOF, TROOF_S, roof_face(TROOF, TROOF_S, 4)))
@@ -500,11 +552,12 @@ def draw_model(pen, X, Y, S):
     for _, fn in sorted(items, key=lambda t: t[0][0]*math.sin(AZ) - t[0][1]*math.cos(AZ)): fn()
 
 
+NEED = "5 toothpicks for the flags"
 STEPS = [
-    ("Print", "on A4, thick paper (160-200 g). Choose 'Actual size' / 100%, not 'Fit to page'."),
+    ("Print", "on A4 printing paper, 160 g, every page once. Choose 'Actual size' / 100%, not 'Fit to page'."),
     ("Colour", "the black and white pages before you cut anything."),
     ("Cut", "along solid lines. Fold back along dashed lines. Grey flaps get the glue."),
-    ("Base:", "cut it out and glue it on cardboard to make it strong."),
+    ("Base:", "fold the edges down, like a lid. Fold the two beams into square tubes and glue them under the base. Now it is strong."),
     ("Great Hall:", "make a box, fold the flaps in, glue it on the base, door at the front. Fold the icicles of the hall roof down and glue the roof on top."),
     ("Keep:", "make the 8-sided tower and glue it on the hall roof. Close its pointed roof, fold the flaps in, press it on top."),
     ("4 towers:", "make each one the same way, add its roof, glue it on a TOWER square."),
@@ -529,6 +582,7 @@ def guide(pen, total):
                 pen.text(22 + off, y, line, 10); y -= 4.7; line, first = "", False
             if w: line += w + " "
         y -= 3.2
+    pen.text(14, 24, "You need: scissors, glue" + (", " + NEED if NEED else "") + ".", 9)
     pen.line((14, 15), (30, 15), .35); pen.text(32, 14, "cut", 9)
     pen.line((44, 15), (60, 15), .3, (1.6, 1.1)); pen.text(62, 14, "fold back", 9)
     c.setFillGray(.88); c.rect(82 * mm, 12.5 * mm, 10 * mm, 5 * mm, stroke=0, fill=1); pen.text(94, 14, "glue", 9)

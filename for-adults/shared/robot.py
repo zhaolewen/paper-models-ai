@@ -29,13 +29,13 @@ class Robot:
     def __init__(s, **k): s.__dict__.update(k); s.pieces, s.show, s.group, s.art, s.colour, s.dry, s.solid = {}, {}, {}, {}, {}, [], {}
     def reg(s, key, name, pc, colour, group, art=()):
         pc.name, pc.comp = name, "x"; pc.finish(); s.pieces[key] = pc; s.colour[key], s.group[key], s.art[key] = colour, group, list(art); return pc
-    def block(s, key, name, AB, colour, group, art=(), holes=(), caps="AB", h=4.5):
-        """closed box between two outlines; tries all ways to join the end faces and keeps the neatest net"""
+    def block(s, key, name, AB, colour, group, art=(), holes=(), caps="AB", h=4.5, flaps=""):
+        """closed box between two outlines (flaps: open end with glue flaps, for a face that is added later); tries all ways to join the end faces and keeps the neatest net"""
         A, B = [[V(*p) for p in q] for q in AB]; n = len(A); mid = np.mean(A+B, axis=0); best = None; d = np.mean(B, axis=0)-np.mean(A, axis=0)
         for r in range(n):
             a, b = A[r:]+A[:r], B[r:]+B[:r]
             for ka, kb in itertools.product(range(n), repeat=2) if n < 6 else [(i, i) for i in range(n)]:
-                pc = strip("", a, b, "x", mid, front="f" if "A" in caps else "", rear="r" if "B" in caps else "", h=h)
+                pc = strip("", a, b, "x", mid, front="f" if "A" in caps+flaps else "", rear="r" if "B" in caps+flaps else "", h=h)
                 try:
                     for c, q, k, o in (("A", a, ka, -d), ("B", b, kb, d)):
                         if c not in caps: continue
@@ -58,6 +58,12 @@ class Robot:
         for f in pc.faces:
             if abs(np.dot(p-f.p3[0], f.n)) < .15 and Polygon(f.p2).buffer(-dia/2-1).contains(Polygon(disc(*f.flat(p), .01, 4))): pc.holes.append((*f.flat(p), dia)); n += 1
         assert n, (key, "no wall for the hole", p)
+    def wheel(s, key, name, c, g, w, r, hub, colour, group, art=(), n=12, hole=9., r0=None):
+        """hollow wheel round c = inner side: a cup with a hole, and an outer face that is glued on last and locks the flaps of the axle. g: side (1 or -1)"""
+        x, y, z = c; o = lambda q, Y: [(x+q*math.cos(t), Y, z+q*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]
+        s.block(key, name, (o(r0 or r, y), o(r, y+g*w)), colour, group, [], [((x, y, z), hole)], caps="A", flaps="B", h=4)
+        P = [V(*p) for p in o(r-.3, y+g*(w+.2))]; P = P if np.dot(normal(P), V(0, g, 0)) > 0 else P[::-1]
+        pc = Piece("", "x"); pc.add(P); s.reg(key+"f", name+", outer face", pc, colour, group, art)
     def plate(s, key, name, P, hint, k, colour, group, flap=None, art=(), holes=()):
         """flat part of two layers, folded over at edge k; flap: edge with a glue flap"""
         P = [V(*p) for p in P]
@@ -66,6 +72,13 @@ class Robot:
         if flap is not None: pc.edge_tab(f, P[flap], P[(flap+1) % len(P)], h=5)
         for p, d in holes: s.hole(pc, key, p, d)
         return s.reg(key, name, pc, colour, group, art)
+    def lid(s, key, name, A, ha, fold, flap, colour, group, art=(), B=None, hb=None, bend=None):
+        """door or lid of two layers, folded over at one edge; A: lower panel, B: upper panel beyond the bend; flap: part of the hinge edge that is glued inside the body, and 1 if it is on B"""
+        pc = Piece("", "x"); A = [V(*p) for p in A]; A = A if np.dot(normal(A), V(*ha)) > 0 else A[::-1]; f = pc.add(A); i = pc.hinge(f, A, -V(*ha), *fold)
+        if B: u = pc.hinge(f, B, hb, *bend); pc.hinge(i, B, -V(*hb), *bend)
+        g = u if B and flap[2] else f; p, q = g.flat(V(*flap[0])), g.flat(V(*flap[1])); m = (np.array(p)+q)/2; d = unit(np.array(q)-p); o = m+V(d[1], -d[0])*.3
+        if Polygon(g.p2).contains(Polygon([o, o+V(.01, 0), o+V(0, .01)])): p, q = q, p
+        pc.tab(p, q, h=6.5); return s.reg(key, name, pc, colour, group, art)
     def bracket(s, key, name, x, y, z0, zp, dx, w, r, d, colour, group, side=1):
         """U-shaped fork standing on z0 with its pivot at x, zp; each ear is folded double"""
         u = 1 if zp > z0 else -1; pc = Piece("", "x"); x0, x1 = x-dx/2, x+dx/2; base = [V(*p) for p in boxsec(x0, x1, y-w/2, y+w/2, z0)]
@@ -164,7 +177,7 @@ class Robot:
     # ---- pages --------------------------------------------------------------------
     def plates(s, gap=1.8, cell=2.):
         for k, pc in s.pieces.items(): pc.label = f"{k}  {pc.name}"
-        o = list(s.order); return pack([s.pieces[k] for k in sorted(s.pieces, key=lambda k: o.index(k) if k in o else -1)], gap=gap, cell=cell)
+        o = list(s.order); return pack([s.pieces[k] for k in sorted(s.pieces, key=lambda k: o.index(k) if k in o else -1)], gap=gap, cell=cell, **getattr(s, "turns", {}))
     def main(s, here):
         P = s.pieces; s.paint(); plates = s.plates(*s.packing); ST = s.steps; key = {id(pc): k for k, pc in P.items()}; n0 = 2+(len(ST)+bool(s.names)-1)//4
         page = {key[id(t[0])]: n for n, pg in enumerate(plates, n0+1) for t in pg}; total = n0+len(plates)

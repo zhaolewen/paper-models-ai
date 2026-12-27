@@ -19,7 +19,8 @@ KEEP, KEEP_H, KEEP_T = 22, 65, 55
 SIDE, TIP, RAD = 16, 36, 66
 TOWERS = [(90, 85), (18, 65), (162, 65), (-54, 45), (-126, 45)]   # direction, height
 SHARD, SHARD_S = 13, 32
-BASE_N, BASE_R = 10, 94
+RIM = 7                                            # folded edge of the base
+BASE_N, BASE_R = 10, 91
 BASE_W = 2 * BASE_R * math.sin(math.pi / BASE_N)
 pos = lambda a, r=RAD: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
 SHARDS = [(-20, 73), (-160, 73), (54, 72), (126, 72), (-72, 78)]
@@ -122,7 +123,7 @@ def crystal(page, name, x, y, w, h, s, n=5):
 def build():
     out = []
     g = Page("Base and owls", 210, 297); out.append(g)
-    f = place(105, 193); b = Part(g, "Base"); b.face(ngon(BASE_N, BASE_W), base_face(), f)
+    f = place(105, 192); mc.base(g, ngon(BASE_N, BASE_W), RIM, base_face(), PEACH, f)
     g.note(105, 195, "GREAT HALL", size=9, align="c"); g.note(105, 189, "door on the path side", size=7, align="c")
     for t, h in TOWERS: 
         x, y = f(*pos(t)); g.note(x, y - 1, {85: "TALL", 65: "MIDDLE", 45: "SMALL"}[h], size=7, align="c")
@@ -172,6 +173,7 @@ def build():
     for k in range(2):
         crystal(g, f"Small tower {k+1}", 170, 17 + 94 * k, SIDE, 45, TIP)
         g.note(167, 40 + 94 * k, f"SMALL TOWER {k+1}", size=8, rot=90, align="c")
+    for k in (1, 2): mc.beam(out[::-1], f"Beam {k}", 140, RIM)
     return out
 
 def draw_model(pen, X, Y, S):
@@ -205,19 +207,20 @@ def draw_model(pen, X, Y, S):
         c = (b[0], b[1] + 10)
         pen.art([P([a, b], None, w=.5, closed=False),
                  P([(c[0] + 11*math.cos(k*math.pi/20), c[1] + 11*math.sin(k*math.pi/20)) for k in range(40)], VIOLET), crescent(*c, 7)], g)
-    flat(0, ngon(BASE_N, BASE_W), base_face())
+    ring(0, 0, -RIM, BASE_N, BASE_W, sq(BASE_W, RIM), lambda i: [P(sq(BASE_W, RIM), PEACH)]); flat(0, ngon(BASE_N, BASE_W), base_face())
     items = [((0, 0), hall)]
     for t, h in TOWERS:
         x, y = pos(t); items.append(((x, y), lambda x=x, y=y, h=h: tower(x, y, 0, SIDE, h, TIP)))
     for k, (t, r) in enumerate(SHARDS):
         x, y = pos(t, r); items.append(((x, y), lambda x=x, y=y, k=k: ring(x, y, 0, 4, SHARD, tri(SHARD, SHARD_S), lambda i: tip_face(SHARD, SHARD_S, k), SHARD_S)))
     for x, y in ((-42, -100), (-68, -92), (34, -106), (100, -48)):
-        items.append(((x, y), lambda x=x, y=y: face((x - 10, y, 0), (1, 0, 0), (0, .25, .968), OWL, owl_face(True))))
+        items.append(((x, y), lambda x=x, y=y: face((x - 10, y, 0 if math.hypot(x, y) < 88 else -RIM), (1, 0, 0), (0, .25, .968), OWL, owl_face(True))))
     for _, fn in sorted(items, key=lambda t: t[0][0]*math.sin(mc.AZ) - t[0][1]*math.cos(mc.AZ)): fn()
 
 mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "ice-palace", "Moonglow Crystal Palace", VIOLET
 mc.SUBTITLE = "An ice palace to print, cut, fold and glue"
 mc.SIZE_NOTE = "Finished size: about 19 cm wide, 16 cm tall plus the moon."
+mc.NEED = "1 toothpick for the moon"
 mc.build, mc.draw_model = build, draw_model
 mc.STEPS = mc.STEPS[:4] + [
     ("Great Hall:", "make a 5-sided box, fold the flaps in, glue it on the base, door on the path side. Fold the icicles of its roof down and glue the roof on top."),

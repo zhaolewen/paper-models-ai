@@ -123,7 +123,7 @@ def draw_model(pen, X, Y, _):
 if __name__ == "__main__":
     mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "snow-cube", "Snowy Star Cube", BLUE
     mc.SUBTITLE, mc.SIZE_NOTE = "A winter cube for children to print, cut, fold and glue", "Finished size: 6 x 6 x 6 cm."
-    mc.build, mc.draw_model = build, draw_model
+    mc.NEED = ""; mc.build, mc.draw_model = build, draw_model
     mc.STEPS = mc.STEPS[:1] + [
         ("Colour", "the black and white page before you cut anything."),
         ("Cut", "around the outside line. It is all one piece! Do not cut off the grey flaps."),

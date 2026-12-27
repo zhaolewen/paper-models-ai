@@ -22,7 +22,8 @@ STEPS_N, RISE, TREAD, STAIR_W = 5, 5, 8, 26
 DOOR_Y, WALL_L = STEPS_N * RISE, STEPS_N * TREAD + 2
 HALL_AP = HALL / 2 / math.tan(math.pi / 5)
 SHARD, SHARD_S = 13, 32
-BASE_N, BASE_R = 10, 94
+RIM = 7                                            # folded edge of the base
+BASE_N, BASE_R = 10, 91
 BASE_W = 2 * BASE_R * math.sin(math.pi / BASE_N)
 pos = lambda a, r=RAD: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
 SHARDS = [(-50, 74), (-130, 74), (54, 72), (126, 72), (90, 68)]
@@ -134,7 +135,7 @@ def crystal(page, name, x, y, w, h, s, n=5):
 def build():
     out = []
     g = Page("Base and owls", 210, 297); out.append(g)
-    f = place(105, 193); b = Part(g, "Base"); b.face(ngon(BASE_N, BASE_W), base_face(), f)
+    f = place(105, 192); mc.base(g, ngon(BASE_N, BASE_W), RIM, base_face(), PEACH, f)
     g.note(105, 195, "GREAT HALL", size=9, align="c"); g.note(105, 189, "door on the stairs side", size=7, align="c")
     g.note(105, 193 - HALL_AP - 21, "STAIRS", size=7, align="c")
     for t, h in TOWERS: 
@@ -204,6 +205,7 @@ def build():
     for k in range(5):
         fan(g, f"Little crystal {k+1}", 38 + 55 * k, 58, 4, SHARD, SHARD_S, tip_face(SHARD, SHARD_S, k), tab=4)
     g.note(148, 13, "LITTLE CRYSTALS x 5", size=8, align="c")
+    for k in (1, 2): mc.beam(out[::-1], f"Beam {k}", 140, RIM)
     return out
 
 def draw_model(pen, X, Y, S):
@@ -237,7 +239,7 @@ def draw_model(pen, X, Y, S):
         c = (b[0], b[1] + 10)
         pen.art([P([a, b], None, w=.5, closed=False),
                  P([(c[0] + 11*math.cos(k*math.pi/20), c[1] + 11*math.sin(k*math.pi/20)) for k in range(40)], VIOLET), crescent(*c, 7)], g)
-    flat(0, ngon(BASE_N, BASE_W), base_face())
+    ring(0, 0, -RIM, BASE_N, BASE_W, sq(BASE_W, RIM), lambda i: [P(sq(BASE_W, RIM), PEACH)]); flat(0, ngon(BASE_N, BASE_W), base_face())
     def stairs():
         flip = lambda art: [([(WALL_L - a, b) for a, b in pts], *rest) for pts, *rest in art]
         side = lambda x: face((x, -HALL_AP - WALL_L, 0), (0, 1, 0), (0, 0, 1), [(WALL_L - a, b) for a, b in WALL_O][::-1], flip(side_wall()))
@@ -253,12 +255,13 @@ def draw_model(pen, X, Y, S):
     for k, (t, r) in enumerate(SHARDS):
         x, y = pos(t, r); items.append(((x, y), lambda x=x, y=y, k=k: ring(x, y, 0, 4, SHARD, tri(SHARD, SHARD_S), lambda i: tip_face(SHARD, SHARD_S, k), SHARD_S)))
     for x, y in ((-29, -84), (29, -84), (-74, -92), (100, -48)):
-        items.append(((x, y), lambda x=x, y=y: face((x - 10, y, 0), (1, 0, 0), (0, .25, .968), OWL, owl_face(True))))
+        items.append(((x, y), lambda x=x, y=y: face((x - 10, y, 0 if math.hypot(x, y) < 88 else -RIM), (1, 0, 0), (0, .25, .968), OWL, owl_face(True))))
     for _, fn in sorted(items, key=lambda t: t[0][0]*math.sin(mc.AZ) - t[0][1]*math.cos(mc.AZ)): fn()
 
 mc.HERE, mc.FILE, mc.TITLE, mc.ACCENT = HERE, "ice-palace-blue", "Blue Moon Ice Palace", VIOLET
 mc.SUBTITLE = "An ice palace to print, cut, fold and glue"
 mc.SIZE_NOTE = "Finished size: about 19 cm wide, 18 cm tall plus the moon."
+mc.NEED = "1 toothpick for the moon"
 mc.build, mc.draw_model = build, draw_model
 mc.STEPS = mc.STEPS[:4] + [
     ("Great Hall:", "make a 5-sided box, fold the flaps in, glue it on the base, door on the stairs side. Fold the icicles of its roof down and glue the roof on top."),

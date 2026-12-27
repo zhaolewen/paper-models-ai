@@ -24,15 +24,15 @@ This page is written by `versions.py`. Change the facts there, not here.
 | Fire Engine | 1 | 4 | no | - |
 | Police Car | 1 | 4 | no | - |
 | Ambulance | 1 | 4 | no | - |
-| Minty Roller (car) | 1 | 1 | no | wooden skewers and cardboard for the axles and wheels; gives a range of paper weights, not one |
-| Orange Comet Jet | 1 | 1 | no | a coin in the stand; the fin is only glued on top; gives a range of paper weights, not one |
-| Sunny Gull (sailing boat) | 1 | 1 | no | a wooden skewer as the mast; gives a range of paper weights, not one |
-| Santa's Starlight Sledge | 1 | 1 | no | cardboard under the snow; gives a range of paper weights, not one |
-| Santa's Red-Nose Plane | 1 | 1 | no | a split pin for the propeller; gives a range of paper weights, not one |
-| Snowy Star Cube | 1 | 1 | no | gives a range of paper weights, not one |
-| Frostberry Castle | 1 | 1 | no | cardboard under the base; gives a range of paper weights, not one |
-| Moonglow Crystal Palace | 1 | 1 | no | cardboard under the base; gives a range of paper weights, not one |
-| Blue Moon Ice Palace | 1 | 1 | no | cardboard under the base; gives a range of paper weights, not one |
+| Minty Roller (car) | 2 | 4 | no | - |
+| Orange Comet Jet | 2 | 4 | no | - |
+| Sunny Gull (sailing boat) | 2 | 4 | no | - |
+| Santa's Starlight Sledge | 2 | 4 | no | - |
+| Santa's Red-Nose Plane | 2 | 4 | no | - |
+| Snowy Star Cube | 2 | 4 | no | - |
+| Frostberry Castle | 2 | 4 | no | - |
+| Moonglow Crystal Palace | 2 | 4 | no | - |
+| Blue Moon Ice Palace | 2 | 4 | no | - |
 
 ## For adults
 
@@ -41,6 +41,9 @@ This page is written by `versions.py`. Change the facts there, not here.
 | Road Bike | 1 | 4 | no | - |
 | Triathlon Bike | 1 | 4 | no | - |
 | Ladder Truck | 1 | 4 | no | - |
+| Electric Crossover | 2 | 4 | no | - |
+| Giant Mining Truck | 1 | 4 | no | - |
+| Wedge Pickup | 2 | 4 | no | - |
 | Red Supercar | 2 | 4 | no | - |
 | Yellow Supercar | 1 | 2 | no | axles, frames and mirrors are only glued on, without flaps that lock |
 | Attack Helicopter | 1 | 4 | no | - |
