@@ -32,6 +32,8 @@ MODELS = {
     "for-children/masks/robot-mask": ("Beep the Robot Mask", 1, 4, 0, ""),
     "for-adults/iron-tower": ("Great Iron Tower", 1, 4, 0, ""),
     "for-adults/triumphal-arch": ("Grand Triumphal Arch", 1, 4, 0, ""),
+    "for-adults/earth-and-moon": ("Earth and Moon", 1, 4, 0, ""),
+    "for-adults/big-earth-and-moon": ("Big Earth and Moon", 1, 4, 0, ""),
     "for-adults/road-bike": ("Road Bike", 1, 4, 0, ""),
     "for-adults/triathlon-bike": ("Triathlon Bike", 1, 4, 0, ""),
     "for-adults/classic-double-decker": ("Classic Double-Decker", 1, 4, 0, ""),

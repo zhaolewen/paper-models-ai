@@ -239,6 +239,7 @@ class Robot:
                     text(c, x+4, y+84, "Where to find the parts", 13, "Helvetica-Bold", acc); q = y+78
                     for a, t in s.names: text(c, x+4, q, a, 8, "Helvetica-Bold"); text(c, x+24, q, t, 8); q -= 4
                     q -= 2
+                    if getattr(s, "long_list", False): x += 141; q = y+78          # many pages: their list goes in the empty place on the right
                     for i, pg in enumerate(plates, n0+1): text(c, x+4, q, f"Page {i}", 8, "Helvetica-Bold"); q = para(c, x+24, q, ", ".join(sorted(key[id(t[0])] for t in pg)), 108, 8, 3.8)-.4
                     assert q > y-6, "parts list too long"
                 if n % 4 == 3: c.showPage()

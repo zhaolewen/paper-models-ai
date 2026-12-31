@@ -51,6 +51,8 @@ Easy to make: cut out, fold two flaps, glue on the paper head straps.
 | <img src="for-adults/christmas-crossover/cover.png" width="260" alt="Christmas Crossover"> | **Christmas Crossover**, inspired by the Tesla Model Y<br>the Electric Crossover with a tree on the roof and presents in the trunk | [coloured](for-adults/christmas-crossover/christmas-crossover-coloured.pdf) · [to colour in](for-adults/christmas-crossover/christmas-crossover-to-colour-in.pdf) |
 | <img src="for-adults/mining-truck/cover.png" width="260" alt="Giant Mining Truck"> | **Giant Mining Truck**, inspired by the Caterpillar 797F<br>the dump body tips up, the wheels turn | [coloured](for-adults/mining-truck/mining-truck-coloured.pdf) · [to colour in](for-adults/mining-truck/mining-truck-to-colour-in.pdf) |
 | <img src="for-adults/wedge-pickup/cover.png" width="260" alt="Wedge Pickup"> | **Wedge Pickup**, inspired by the Tesla Cybertruck<br>the front doors, the front lid, the load bed and the tailgate open, the wheels turn | [coloured](for-adults/wedge-pickup/wedge-pickup-coloured.pdf) · [to colour in](for-adults/wedge-pickup/wedge-pickup-to-colour-in.pdf) |
+| <img src="for-adults/earth-and-moon/cover.png" width="260" alt="Earth and Moon"> | **Earth and Moon**, both at the same scale<br>the Earth turns on its tilted axis, the Moon goes round it, a window shows its phase | [coloured](for-adults/earth-and-moon/earth-and-moon-coloured.pdf) · [to colour in](for-adults/earth-and-moon/earth-and-moon-to-colour-in.pdf) |
+| <img src="for-adults/big-earth-and-moon/cover.png" width="260" alt="Big Earth and Moon"> | **Big Earth and Moon**<br>1.5 times bigger and rounder, with mountains, lakes and names on the map | [coloured](for-adults/big-earth-and-moon/big-earth-and-moon-coloured.pdf) · [to colour in](for-adults/big-earth-and-moon/big-earth-and-moon-to-colour-in.pdf) |
 | <img src="for-adults/road-bike/cover.png" width="260" alt="Road Bike"> | **Road Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/road-bike/road-bike-coloured.pdf) · [to colour in](for-adults/road-bike/road-bike-to-colour-in.pdf) |
 | <img src="for-adults/triathlon-bike/cover.png" width="260" alt="Triathlon Bike"> | **Triathlon Bike**<br>the wheels, the fork and the cranks turn | [coloured](for-adults/triathlon-bike/triathlon-bike-coloured.pdf) · [to colour in](for-adults/triathlon-bike/triathlon-bike-to-colour-in.pdf) |
 | <img src="for-adults/classic-double-decker/cover.png" width="260" alt="Classic Double-Decker"> | **Classic Double-Decker**, inspired by the red double-decker buses of London<br>the roof and the upper deck lift off, the wheels roll | [coloured](for-adults/classic-double-decker/classic-double-decker-coloured.pdf) · [to colour in](for-adults/classic-double-decker/classic-double-decker-to-colour-in.pdf) |
@@ -81,6 +83,8 @@ The design rules are in [CLAUDE.md](CLAUDE.md).
 ## Licence
 
 Everything here, models and scripts, is under [CC BY-NC-SA 4.0](LICENSE): you may print, share and change it, as long as you give credit, don't use it commercially, and share your changes under the same licence.
+
+The coastlines of the two Earth and Moon models come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
 
 Credit: "Paper models by zhaolewen", with a link to this page.
 

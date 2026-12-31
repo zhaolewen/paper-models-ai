@@ -188,6 +188,18 @@ Things to check in the first build:
 - Butterfly: do the wings and the feelers stay up on 160 g paper?
 - Robot: does the nose flap move forward by itself, and is the strap comfortable above the ears?
 
+### Big Earth and Moon, first version (designed 2026-12-31, not built yet)
+
+- Making a globe bigger does not make it rounder. More gores do. At 1.5 times the size the gores can stay as wide as before, so there are 18 instead of 12, and 12 instead of 8 for the Moon.
+- Parts that are too big for A4 are cut in two. The joints must not lie in the same place: the two layers of the disc have crossed seams, the four sides of the bracket have joints in four places, and beams lie under the seams of the base.
+- To check in a real build: does the disc of four halves stay flat? Do the bracket and the 25 cm base stay straight with 120 g paper, or is 160 g needed?
+
+### Earth and Moon, first version (designed 2026-12-31, not built yet)
+
+- A globe is made of gores: pointed segments, joined at the equator. Near the equator there is no room for glue flaps between them. So a double disc inside has long flaps that lie behind the seams, up and down. The disc also keeps the globe round.
+- The Earth turns with a sleeve round a fixed axle. Close the globe round the sleeve first and push the axle through last. Then the bracket can be one closed, stiff part.
+- To check in a real build: do the seams close well between the disc flaps and the first small flaps? Can the small Moon (3.4 cm, 8 gores) still be glued? Does the arm turn without wobbling? Does the bracket carry the Earth without bending?
+
 ### Round wheels for three trucks (designed 2026-12-31, not built yet)
 
 Wedge Pickup version 3, Giant Mining Truck version 2 and Ladder Truck version 2 now have the round wheels of the Electric Crossover. The rest of the parts and steps is the same, except:
