@@ -45,6 +45,8 @@ This page is written by `versions.py`. Change the facts there, not here.
 |---|---|---|---|---|
 | Great Iron Tower | 1 | 4 | no | - |
 | Grand Triumphal Arch | 1 | 4 | no | - |
+| Earth and Moon | 1 | 4 | no | - |
+| Big Earth and Moon | 1 | 4 | no | - |
 | Road Bike | 1 | 4 | no | - |
 | Triathlon Bike | 1 | 4 | no | - |
 | Classic Double-Decker | 1 | 4 | no | - |
