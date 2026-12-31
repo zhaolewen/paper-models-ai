@@ -17,7 +17,12 @@ def boxsec(x0, x1, y0, y1, z): return [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x
 def side(prof, y0, y1): return [(x, y0, z) for x, z in prof], [(x, y1, z) for x, z in prof]
 def frontal(prof, x0, x1): return [(x0, y, z) for y, z in prof], [(x1, y, z) for y, z in prof]
 
-STROKES = dict(A="00 26 40|12 32", B="00 06 36 45 44 33 03|33 42 41 30 00", C="45 36 16 05 01 10 30 41", E="46 06 00 40|03 33", F="46 06 00|03 33", I="20 26", L="06 00 40", M="00 06 23 46 40", N="00 06 40 46", O="10 01 05 16 36 45 41 30 10", P="00 06 36 45 44 33 03", R="00 06 36 45 44 33 03|23 40", U="06 01 10 30 41 46")
+STROKES = dict(A="00 26 40|12 32", B="00 06 36 45 44 33 03|33 42 41 30 00", C="45 36 16 05 01 10 30 41", E="46 06 00 40|03 33", F="46 06 00|03 33", I="20 26", L="06 00 40", M="00 06 23 46 40", N="00 06 40 46", O="10 01 05 16 36 45 41 30 10", P="00 06 36 45 44 33 03", R="00 06 36 45 44 33 03|23 40", U="06 01 10 30 41 46", D="00 06 26 44 42 20 00", G="45 36 16 05 01 10 30 41 43 23", H="00 06|40 46|03 43", K="00 06|46 03 40", S="45 36 16 05 04 13 33 42 41 30 10 01", T="20 26|06 46", V="06 20 46", Y="06 23 46|23 20", X="00 46|06 40")
+STROKES |= {"1": "14 26 20|10 30", "2": "05 16 36 45 44 00 40", "5": "46 06 03 33 42 41 30 10 01", "7": "06 46 10", "9": "43 33 13 04 05 16 36 45 43 30 10", " ": "00"}
+def write(v, word, x, z, h, c, w=.9):
+    """word in simple strokes, readable in the view v; x: its middle"""
+    d = -1 if v in ("right", "front") else 1; k = h/6; L = (len(word)*5.6-1.6)*k
+    return [ln(v, *[(x+d*(-L/2+(i*5.6+int(a))*k), z+int(b)*k) for a, b in q.split()], w=w, c=c) for i, ch in enumerate(word) if ch != " " for q in STROKES[ch].split("|")]
 def lettering(word, x, z, h, c, w=.9):
     """word in simple strokes on both sides of a vehicle, readable from left and right"""
     k = h/6; L = (len(word)*5.6-1.6)*k; out = []
@@ -85,6 +90,19 @@ class Robot:
         s.block(key, name, (o(r0 or r, y), o(r, y+g*w)), colour, group, [], [((x, y, z), hole)], caps="A", flaps="B", h=4)
         P = [V(*p) for p in o(r-.3, y+g*(w+.2))]; P = P if np.dot(normal(P), V(0, g, 0)) > 0 else P[::-1]
         pc = Piece("", "x"); pc.add(P); s.reg(key+"f", name+", outer face", pc, colour, group, art)
+    def round_wheel(s, key, name, c, g, w, r, colour, group, art=(), n=24, hole=9., short=None, r0=None, h=3.1, through=False):
+        """round hollow wheel round c = inner side: key+"t" a tyre strip that is rolled, not folded; key the inside with the hole; key+"f" the outer face, glued on last. r0: other radius on the inside; through: a hole in the outer face, too"""
+        x, y, z = c; r0 = r0 or r; o = lambda q, Y, m: [V(x+q*math.cos(t), Y, z+q*math.sin(t)) for t in np.arange(m)*2*math.pi/m]; a, b = y+g*.1, y+g*(w+.1)
+        pc = strip("", o(r0-.3, a, n), o(r-.3, b, n), "x", V(x, (a+b)/2, z), rear="x", front="x", h=h); flaps = {(t["p"], t["q"]) for t in pc.tabs}
+        for t in pc.tabs: t["text"] = ""
+        pc.folds = [f for f in pc.folds if f in flaps]
+        for f, h in zip(pc.faces, pc.faces[1:]):
+            e = tuple(p for p in f.p2 if min(math.dist(p, q) for q in h.p2) < .01); f.soft.append(e); h.soft.append(e)
+        s.reg(key+"t", "Tyre"+(f", {short or name}"), pc, colour, group)
+        for k, Y, d, t, a_ in ((key, y, -g, name, ()), (key+"f", y+g*(w+.2), g, name+", outer face" if short is None else "Outer face", art)):
+            P = o(r0 if k == key else r, Y, 48); P = P if np.dot(normal(P), V(0, d, 0)) > 0 else P[::-1]; pc = Piece("", "x"); f = pc.add(P)
+            if k == key or through: pc.holes.append((*f.flat(V(x, Y, z)), hole))
+            s.reg(k, t, pc, colour, group, a_)
     def plate(s, key, name, P, hint, k, colour, group, flap=None, art=(), holes=()):
         """flat part of two layers, folded over at edge k; flap: edge with a glue flap"""
         P = [V(*p) for p in P]

@@ -9,21 +9,32 @@ Use these when designing any new model.
 **Body and tubes**
 - Round bodies are rolled, not folded. Don't print long fold lines round a tube.
 - Use a few long tubes instead of many short bands. Every joint is work.
-- Don't join soft tubes with rows of small flaps only. Put a paper ring (a joiner) inside: it makes the edge firm, and the next tube slides over it.
+- Don't join soft tubes with rows of small flaps only.
+- Rolled tubes never get exactly the calculated size. Don't count on a ring or tube that must fit another one by itself: roll the second part round the first, or inside it, and only then close its seam (learned from building the Long-Wing Glider).
 - Inside supports must have the shape the body really gets. A ring with corners doesn't fit a rolled body.
 - Print a mark on both sides of each joint, so that it is clear how the parts line up.
+- A glue flap must end before the next fold line.
+- Draw openings on every layer that has to be cut, also on the hidden ones.
 
 **Wings and tails**
 - Draw the exact place of every part that is glued on, with its name. Nobody should have to place a wing by feeling.
 - Wings need a structure of their own that goes through the body. Gluing them to a soft body is not enough.
 - A fin or other upright part must go into the body and be fixed inside. Flaps on the surface are not enough.
 - Flat parts such as tails need extra layers inside, especially with thin paper.
+- Show where every closing flap ends, on the side where the glue goes. That line gives a wing its shape. Print crosses to prick through with a pin (learned from building the Long-Wing Glider).
+- Give a tapered wing a paper gauge: an opening with the right shape that fits at one marked line.
+- A mark must say what it is for, on the part itself. A bare + can be read as "put glue here".
+- Keep spars simple: a T with three folds. Many narrow folds are hard to make, and strips under about 3 mm can't be folded.
 
-**Models that glide** (from calculation, not yet tested)
+**Models that glide** (from calculation; tested so far only with the Long-Wing Glider)
 - Bigger is not automatically better. With the same paper, a bigger plane is heavier in step with its wing area, so it flies about as fast, but it is floppier and needs more structure.
 - A small plane can use lighter paper and needs less structure, but small building errors matter more.
 - Choose the paper with the size: about 80 g for 35 cm, 100 g for a 40 cm jet, 120 g for 60 cm.
 - Calculate the balance point and the clay for every model, and always print the balance test.
+- 120 g paper flew well with 80 cm wingspan (learned from building the Long-Wing Glider).
+- To stay in the air for long: long, narrow wings and little weight. Use a closed, stiff front half with a spar, and a single layer behind it.
+- More wingspan soon helps very little: 1 m instead of 80 cm gives only about 10 % more time in the air, but the wing bends much more.
+- A straight middle wing can slide through the body in one piece. Then there is no joint where the load is highest. The outer wings go up and keep the glider level.
 
 **Cars** (from design, not yet tested)
 - Let the inner wheel walls hold the axle tubes, so that the axles sit in the right place by themselves.
@@ -44,7 +55,8 @@ Use these when designing any new model.
 
 **Holes and wheels** (learned from building the Fire Engine)
 - No glue flap may end up behind a hole. Put the flap on the other side of that edge. `covered()` in `for-adults/shared/robot.py` finds such holes.
-- Flat wheels are drawn round. Only hollow wheels with a folded edge need straight sides.
+- Wheels are round, hollow ones too: roll the tyre strip into a ring without folds, give it many small flaps, and glue it between two round discs (`round_wheel` in `robot.py`).
+- A window or glass roof that is one piece in real life is drawn as one piece. Mark the folds that cross it only at the edges, and say in the step to lay a ruler from mark to mark.
 
 **Moving joints**
 - A tube glued only at the edge of a hole, or a cap glued only on the end of a tube, falls off (learned from building Pip). Give the tube flaps on its ends that fold open like a flower, and glue those.
@@ -89,6 +101,9 @@ From design, not yet tested:
 - Every foot needs a glue flap and a marked place on the base. Don't let a leg end in a bare edge.
 - A double layer with its fold at the bottom, such as a runner, can be glued on its edge. That holds.
 
+**Instructions**
+- People start building without reading all the steps. Put the most important hint on the part itself, with its step number.
+
 **Closing the model**
 - Plan how the last part is closed. If you can't reach inside any more, make it a plug that slides in.
 - No sticky tape. If a joint seems to need tape, the joint must be designed better.
@@ -102,6 +117,38 @@ From design, not yet tested:
 - Strong parts can be made by folding printing paper into many layers and gluing them.
 
 ## Build log
+
+### Long-Wing Glider, version 1 (built on 120 g paper, feedback 2026-12-30)
+
+Overall: it flies well, even in an apartment, with some clay in the nose.
+
+| What happened | What we changed in version 2 |
+|---|---|
+| The joiner rings came out smaller than the inside of the body. The body tubes were not joined to each other directly, so each one got its own size and shape. | No separate rings in the body. There are 2 long tubes instead of 3, and the main body is closed round the end of the boom, so it always fits. The one ring left, in the nose, is closed inside the body. |
+| The reinforcement round the wing openings helped a lot, but the thin tube did not keep its shape. Glue along the cut edge fixed it. | One lining goes over both sides and the top, and four folds keep the sides flat. The steps ask for glue along the whole cut edge. |
+| It was not clear where to glue the lower side of the wing to get the right shape. The opening in the body helped for the middle wing, but the outer wings had nothing to compare with. | Small crosses to prick through give a glue line on the inside of all three wings. A paper gauge checks the shape of the outer wings in two places. |
+| The spars were not glued into solid strips, because the steps were not read first. They stayed open like fans, and the wing still worked. | Spars with only three folds, like a T, that stand by themselves. |
+| The outer spars could not be folded at the narrow end. | They end after 12 cm, where the wing is still 3 mm high. The skin alone is strong enough beyond that. |
+| Building started without reading the steps. | Every part has its step number, and the spars say on the page how to fold them. |
+
+Found while checking: the nose ring had no glue flaps for the nose tip, because its edges were too short. Version 2 has them.
+To do in their next versions: the Twin-Tail Glider has the same missing flaps (parts A1 and A2), and the four older gliders still have loose joiner rings.
+The preferred paper is now 120 g, because that is what flew well.
+
+Version 2 was only looked at on paper, not built. Questions about it led to version 3:
+
+| Question | What we changed in version 3 |
+|---|---|
+| Where to cut the lining of the body, and how to line it up? | The openings and folds are drawn on the lining too. Cut both parts, then lay the openings on each other. |
+| The glue flap of the main body covered the first fold. | The flap is narrower and ends 1 to 2 mm before the fold. The folds are now exactly at the corners of the flat sides. |
+| Are the + signs the place for the glue? | The flap and the steps now say it: they mark the line where the fold of the flap lies. The glue goes on the back of the flap. |
+| Why does only the main body have folds? | The steps explain it: the sides must be flat where the wing goes through. The other tubes are rolled. |
+
+Version 3 has not been built yet. Things to check in the next build:
+- Does the body stay straight when the main body is closed round the boom?
+- Is the glue line easy to transfer with a pin, and does the gauge fit at both lines?
+- Do the T-spars stand by themselves while the glue dries?
+- How much clay was needed, and how many seconds did it fly?
 
 ### Great Iron Tower, Little Iron Tower, Grand and Little Triumphal Arch, first versions (designed 2026-12-27, not built yet)
 
@@ -141,6 +188,15 @@ Things to check in the first build:
 - Butterfly: do the wings and the feelers stay up on 160 g paper?
 - Robot: does the nose flap move forward by itself, and is the strap comfortable above the ears?
 
+### Round wheels for three trucks (designed 2026-12-31, not built yet)
+
+Wedge Pickup version 3, Giant Mining Truck version 2 and Ladder Truck version 2 now have the round wheels of the Electric Crossover. The rest of the parts and steps is the same, except:
+
+- Ladder Truck: the wheels were closed boxes, glued on the open flaps of the axle. Now the flaps are locked inside the wheels.
+- Giant Mining Truck: the axle caps of the dump body stuck 0.5 mm into the frame. They are smaller now. Two holes of the keel beam M are still partly behind a glue flap: move those flaps in the next version.
+
+The questions below are still open for all three.
+
 ### Wedge Pickup, version 2 (designed 2026-12-27, not built yet)
 
 Version 1 was never built. Version 2 uses the way of building of the Electric Crossover: front doors, a front lid with a tray, and a cabin.
@@ -150,6 +206,24 @@ Things to check in the first build:
 - Can the cabin be pushed in from below, in front of the load bed?
 - Do the paper hinges of the doors, lids and tailgate last when they are opened many times?
 - Do the inner walls of the wheel arches stay away from the wheels?
+
+### Classic Double-Decker and Little Red Bus, version 1 (designed 2026-12-31, not built yet)
+
+Check when building:
+
+- Classic Double-Decker: does the upper deck slide over the lower walls easily, with 0.6 mm of room on each side?
+- Are the pillars between the windows strong enough with their second layer?
+- Are the stairs, with steps of 4 mm, still pleasant to fold on 160 g paper?
+- Little Red Bus: does the roof stay on as a loose lid?
+
+### Electric Crossover, version 3, and Christmas Crossover, version 1 (designed 2026-12-31, not built yet)
+
+| Feedback on the design of version 2 | Solution in version 3 |
+|---|---|
+| The glass on top of the car is one piece, but there were blue lines across it. | The glass runs from the windscreen to the tailgate. The folds are marked only at the edges. |
+| The wheels and tyres had 12 straight sides. | The tyres are rolled strips between round discs. |
+
+The Christmas Crossover is the same car with other drawings, a tree and two presents. The questions below are for both.
 
 ### Electric Crossover, version 2 (designed 2026-12-27, not built yet)
 

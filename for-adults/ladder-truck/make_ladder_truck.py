@@ -20,14 +20,14 @@ def pin(a, d=13., h=9.3):                                 # where the toothpick 
     t = math.radians(a); return TX-d*math.cos(t)-h*math.sin(t), PZ+d*math.sin(t)-h*math.cos(t)
 
 def build():
-    s = Robot(file="ladder-truck", title="Ladder Truck", sub="Fire engine with a ladder that turns, lifts and slides out, for adults", accent="#A32720", packing=(1.6, 1.5), order=ORDER)
+    s = Robot(file="ladder-truck", title="Ladder Truck", sub="Fire engine with a ladder that turns, lifts and slides out, for adults", accent="#A32720", packing=(1.6, 2.), order=ORDER)
     s.joints = dict(turn=("z", TX, 0), lift=("y", TX, PZ), slide=("x", 0, 0)); s.chains = dict(body=[], table=["turn"], ladder=["lift", "turn"], inner=["slide", "lift", "turn"]); B = s.block
     # chassis, lockers and wheels
     B("F", "Chassis", tubex(-102.6, 115, 20, 6, 26.5), DARK, "body", [], [((x, y, WR), H) for x in AXLES for y in (-20, 20)])
     for i, x in enumerate(AXLES, 1):
-        s.tube(f"X{i}", f"Axle {i}", (x, -21.8, WR), (x, 21.8, WR), D, 80, "body")
+        s.tube(f"X{i}", f"Axle {i}", (x, -23, WR), (x, 23, WR), D, 80, "body")
         for g, L in ((1, "R"), (-1, "L")):
-            B(f"W{i}{L}", f"Wheel {i}, {'right' if g > 0 else 'left'}", side([(x+WR*math.cos(t), WR+WR*math.sin(t)) for t in (np.arange(12)+.5)*math.pi/6], *sorted((g*22.2, g*28.5))), DARK, "body", [fl("side", disc(x, WR, 7.5), PALE), fl("side", disc(x, WR, 2.6, 20), RED)]+[fl("side", disc(x+5*math.cos(t), WR+5*math.sin(t), .8, 10), DARK) for t in np.arange(8)*math.pi/4], h=3.4)
+            n = f"{i} {'right' if g > 0 else 'left'}"; s.round_wheel(f"W{i}{L}", f"Wheel {n}", (x, g*22.2, WR), g, 6.1, WR, DARK, "body", [fl("side", disc(x, WR, 7.5), PALE), fl("side", disc(x, WR, 2.6, 20), RED)]+[fl("side", disc(x+5*math.cos(t), WR+5*math.sin(t), .8, 10), DARK) for t in np.arange(8)*math.pi/4], n=18, short=n)
     for g, L in ((1, "R"), (-1, "L")):
         w = "right" if g > 0 else "left"; y = sorted((g*20.2, g*31))
         B("G"+L, f"Side locker, {w}", (boxsec(-73, 30, *y, 9), boxsec(-73, 30, *y, 26.5)), RED, "body", [fl("side", R(x, 11.5, x+22, 24), STEEL) for x in (-46, -21, 4)]+[ln("side", (x, z), (x+22, z)) for x in (-46, -21, 4) for z in (14.6, 17.7, 20.8)]+[fl("side", R(-70, 12, -50, 15), DARK), fl("side", R(-70, 18.5, -50, 21.5), DARK)])
@@ -68,7 +68,7 @@ def build():
     pad("S1", "Stop, outer", -94.5, 10, PZ+7.6, "ladder", -1); pad("S2", "Stop, inner", 28, 8.5, PZ+6.1, "inner", 1)
     B("T", "Rescue cage", (boxsec(-127, -109.2, -13, 13, PZ-9.5), boxsec(-129, -109.2, -14.5, 14.5, PZ+7)), RED, "inner", [fl(v, R(-200, PZ+4.5, 200, PZ+8), WHITE) for v in ("front", "side", "back")]+[ln(v, (q, PZ-9), (q, PZ+4.5), w=.4) for v in ("front",) for q in (-7, 0, 7)], caps="A", h=4)
     s.place(("GR", "F"), ("GL", "F"), ("HR", "F"), ("HL", "F"), ("N", "F"), ("C", "F"), ("B", "F"), ("LR", "C"), ("LL", "C"), ("P", "B"), ("K", "Q"), ("T", "I"), ("S2", "I")); return s
-ORDER = "F C C2L B GR I W1R X5 M X3 X1 S2 HL W2L S1 X2 K Q N HR GL W2R W3R P X4 C1 W1L C2R T LR W3L LL".split()
+ORDER = "F I C C2L GR W1Lt B X5 LR M X4 S2 X3 X2 X1 T S1 W3L W3R GL K W2Lf W3Rf HL W1Lf LL Q P C2R N W2R W1L W3Lt W2Lt C1 W1Rf W2L HR W1R W1Rt W3Rt W2Rt W2Rf W3Lf".split()
 POSE = dict(turn=-28, lift=40, slide=80)
 
 def words(s):
@@ -77,11 +77,11 @@ def words(s):
     s.intro = lambda n, p, colour: [("Size", ["24 cm long and 6 cm wide. Fully up, the ladder reaches 36 cm high.", f"{n} parts on {p} pages. Print every page once."]), ("What moves", ["The ladder turns all the way round, lifts to 60 degrees and slides out 11 cm. The wheels roll."]),
         ("You need", ["Paper: A4 printing paper, 160 g, for all pages.", "2 toothpicks, as pins for the ladder.", "Modelling clay: a lump in the chassis, so that it doesn't tip over.", "Tools: scissors, craft knife, steel ruler, white glue and a round pencil to roll the tubes on."]),
         ("Before you start", ["Print at 'Actual size' / 100%, not 'Fit to page', and check the 5 cm line on each page."]+([] if colour else ["Colour with pencils, not paint or wet markers: water warps the paper."])+["Score every fold before you cut. Cut all holes while the part is still flat. Prick the small pin holes with a toothpick.", "A thin outline with a letter shows where that part is glued on."])]
-    s.names = [("F G H N", "chassis, side and rear lockers, bumper"), ("W X", "wheels, tubes"), ("C B L", "cab, body, blue lights"), ("P Q K", "pedestal, drum, ladder fork"), ("M I", "outer and inner part of the ladder"), ("S T", "stops, rescue cage"), ("C1 C2", "caps")]
+    s.names = [("F G H N", "chassis, side and rear lockers, bumper"), ("W X", "wheels (t: tyre, f: outer face), tubes"), ("C B L", "cab, body, blue lights"), ("P Q K", "pedestal, drum, ladder fork"), ("M I", "outer and inner part of the ladder"), ("S T", "stops, rescue cage"), ("C1 C2", "caps")]
     s.steps = [
     ("Tubes", ax+["X4", "X5"], I(["X10", "X40", "X50"], move={"X10": (130, 0, 20), "X50": (0, 0, 8)}), (35, 18), "Snip between the small flaps. Roll each strip round a pencil, the way the arrows point, with the printed side out. Glue the last turn and take out the pencil. Keep the flaps straight until the tube is in its place."),
     ("Chassis and lockers", low, I(low, move={"GR": (0, 14, 0), "HR": (0, 14, 0), "GL": (0, -14, 0), "HL": (0, -14, 0), "N": (-14, 0, 0)}), (35, 20), "Glue the chassis F, with a lump of clay in the back half before you close it. Glue the lockers G and H on its sides and the bumper N at the front, all with their tops level: the cab and the body will stand on them."),
-    ("Wheels", wh, I(wh+ax, low, {k: (0, 14*g(k), 0) for k in wh}), (35, 14), "Glue the six wheels W as closed boxes. Push the axles X1, X2 and X3 through the chassis, without glue. Fold the flaps open like a flower, put glue on the outside of the flaps only and press the wheels on, exactly in the middle."),
+    ("Wheels", wh, I(wh+ax, low, {k: (0, dict(t=16, f=30).get(k[-1], 8)*g(k[:3]), 0) for k in wh}), (35, 14), "Roll the tyre strips t to rings and fold their flaps in. Glue the disc with the hole on one side of each ring. Push the axles X1, X2 and X3 through the chassis, without glue. Put a cup on each end, fold the flaps of the axle open inside it, like a flower, and glue them. Glue the outer faces f on last."),
     ("Cab and body", ["C", "B", "LR", "LL"], I(["C", "B", "LR", "LL"], low+wh+ax, {"C": (0, 0, 16), "B": (0, 0, 16), "LR": (0, 0, 28), "LL": (0, 0, 28)}), (35, 16), "Glue the cab C and the body B as closed boxes. Glue them on the chassis and the lockers: the cab stands over the front wheels, and a small gap stays between cab and body. Glue the blue lights L on the cab."),
     ("Pedestal", ["P", "X4"], I(["P", "X41"]), (35, -28), "Look from below: push the mast X4 up through the pedestal P. Fold the bottom flaps open and glue them flat under the pedestal. When it is dry, glue the pedestal on the body, on the outline. That locks the mast."),
     ("Drum and fork", ["Q", "K", "C1"], I(["Q", "K", "C1", "P", "X4"], ["B"], {"Q": (0, 0, 14), "K": (0, 0, 24), "C1": (0, 0, 32)}), (35, 24), "Fold the ears of the fork K double and glue the layers, hole on hole. Glue K on the drum Q. Slide them on the mast, without glue. Fold the top flaps open inside the fork and glue cap C1 on them. The drum must turn freely."),

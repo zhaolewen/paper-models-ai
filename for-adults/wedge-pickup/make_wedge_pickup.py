@@ -22,10 +22,10 @@ yw = lambda x, z: YS-15*(z-belt(x))/(75-belt(105))        # the windows lie in o
 hw = lambda x: yw(x, top(x))
 rear = lambda z: 234+3*(z-ZF)/27                          # x of the back panel
 arc = lambda c: [(c-24, Z0), (c-24, ZF), (c-14, ZA), (c+14, ZA), (c+24, ZF), (c+24, Z0)]
-def octo(x, z, r, n=12): return [(x+r*math.cos(t), z+r*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]
+def octo(x, z, r, n=48): return [(x+r*math.cos(t), z+r*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]
 
 def build():
-    s = Robot(file="wedge-pickup", title="Wedge Pickup", sub="1:24 electric pickup with doors and a load bed that open, for adults", inspired="Inspired by the Tesla Cybertruck. Not made or approved by Tesla.", accent="#3E4A54", packing=(1.7, 1.5), order=ORDER)
+    s = Robot(file="wedge-pickup", title="Wedge Pickup", sub="1:24 electric pickup with doors and a load bed that open, for adults", inspired="Inspired by the Tesla Cybertruck. Not made or approved by Tesla.", accent="#3E4A54", packing=(1.7, 2.), order=ORDER)
     s.joints = dict(cover=("y", XB, top(XB)), gate=("y", rear(ZB), ZB), front=("y", XH-.2, top(XH)+.45), doorR=("z", XD, YS+.5), doorL=("z", XD, -YS-.5))
     s.chains = dict(body=[], cover=["cover"], gate=["gate"], front=["front"], doorR=["doorR"], doorL=["doorL"]); B = s.block; RL = ((1, "R", "right"), (-1, "L", "left"))
     out_ = lambda Q, o: Q if np.dot(normal(Q), o) > 0 else Q[::-1]
@@ -37,9 +37,7 @@ def build():
         for k in range(7):                                # seven dark openings
             t = 2*math.pi*k/7+.2; q = lambda r, a: (x+r*math.cos(t+a), WR+r*math.sin(t+a)); rim.append(fl("side", [q(4.4, -.3), q(10.2, -.3), q(10.2, .3), q(4.4, .3)], DARK))
         rim.append(fl("side", octo(x, WR, 2.6, 7), DARK))
-        for g, L, w in RL: s.wheel(f"W{i}{L}", f"Wheel, {n} {w}", (x, g*WY, WR), g, WW, WR, 0, DARK, "body", rim)
-    for k in s.pieces:                                    # short labels: these parts fit in the openings of bigger parts
-        if k[-1] == "f": s.pieces[k].name = "Outer face"
+        for g, L, w in RL: s.round_wheel(f"W{i}{L}", f"Wheel, {n} {w}", (x, g*WY, WR), g, WW, WR, DARK, "body", rim, short=f"{n} {w}")
     # sides: the lower part, and the frame of the windows on top
     ro = 5.5; ln2 = lambda x, d: top(x)-d; art = [fl("side", R(-9, 0, 250, 21.5), DARK), fl("side", R(-9, 0, 14, ZF), DARK), fl("side", R(212, 0, 250, ZF), DARK)]
     art += [fl("side", [(x-24, Z0), (x-24, ZF), (x-14, ZA), (x+14, ZA), (x+24, ZF), (x+24, Z0), (x+28, Z0), (x+28, ZF+1), (x+16, ZA+3.4), (x-16, ZA+3.4), (x-28, ZF+1), (x-28, Z0)], DARK) for x in AX]
@@ -129,19 +127,19 @@ def build():
     s.plate("K", "Cover of the load bed", [o(XB+.4, -28.3), o(XB+.4, 28.3), o(236.6, 34.8), o(236.6, -34.8)], (0, 0, 1), 2, STEEL2, "cover", flap=0, art=[ln("top", (x, -40), (x, 40), w=.35, c=LINE) for x in range(156, 236, 6)]+[fl("bot", R(XB+4, -26, 233, 26), DARK)])
     k = lambda y, z: V(rear(z)+.3, y, z); s.plate("G", "Tailgate", [k(-32.6, ZB+.2), k(32.6, ZB+.2), k(32.6, 53.9), k(-32.6, 53.9)], (1, 0, 0), 2, STEEL, "gate", flap=0, art=[fl("back", R(-40, 48.5, 40, 51), RED2), fl("front", R(-30, 43.5, 30, 52.5), DARK)])
     s.place(("Y", "F"), ("C", "F"), ("Q", "C"), ("PR", "C"), ("PL", "C"), ("I", "C"), ("J", "C"), ("H", "I"), ("ZR", "DR"), ("ZL", "DL")); return s
-ORDER = "PL C L AR EL SR DR W2Lf PR B W1Lf W2Rf X1 V UL T Y W1R O H AL R W1L K W2L X2 J N Q SL ZL W2R W1Rf UR I DL M ZR G ER F".split()
+ORDER = "J I W1R PL EL H C M W2Rt T DR W2L AR ZR W2Lf SR PR B Y F O W2R W2Rf R W2Lt W1Lf W1Rf K W1L L AL UL X2 W1Rt ER N ZL V SL Q DL G UR X1 W1Lt".split()
 
 def words(s):
-    I = s.items; ev = list(s.pieces); wh = ["W1R", "W1L", "W2R", "W2L"]; wf = [k+"f" for k in wh]; g = lambda k: 1 if "R" in k else -1; car = ["F", "X1", "X2"]+wh+wf; low = lambda K, d: {k: (0, 0, d) for k in K}
+    I = s.items; ev = list(s.pieces); wh = ["W1R", "W1L", "W2R", "W2L"]; wt = [k+"t" for k in wh]; wf = [k+"f" for k in wh]; g = lambda k: 1 if "R" in k else -1; car = ["F", "X1", "X2"]+wh+wt+wf; low = lambda K, d: {k: (0, 0, d) for k in K}
     cabin = ["C", "Q", "PR", "PL", "I", "J", "M", "H", "V"]; doors = ["DR", "DL", "ZR", "ZL", "ER", "EL"]; shell = ["SR", "SL", "T", "N", "B"]; lids = ["O", "K", "G"]; allopen = dict(doorR=62, doorL=-62, front=48, cover=-40, gate=88)
     s.cover = [(I(ev, pose=allopen), (30, 30), (108, 84, 180, 112)), (I(ev), (145, 18), (176, 10, 108, 66))]
     s.intro = lambda n, p, colour: [("Size", ["24 cm long, 8 cm wide and 7.5 cm tall.", f"{n} parts on {p} pages. Print every page once."]), ("What moves", ["Both front doors, the front lid, the cover of the load bed and the tailgate open and close. The four wheels turn."]),
         ("You need", ["Paper: A4 printing paper, 160 g, for all pages. Nothing else is needed to make it strong.", "Tools: scissors, craft knife, steel ruler, white glue and a round pencil to roll the axles on."]),
         ("Before you start", ["Print at 'Actual size' / 100%, not 'Fit to page', and check the 5 cm line on each page."]+([] if colour else ["Colour with pencils, not paint or wet markers: water warps the paper."])+["Score every fold before you cut. Cut out all holes and openings while the part is still flat.", "Fold the hinges of the doors and lids a few times both ways before you glue them.", "A thin outline with a letter shows where that part is glued on.", "L and R are the driver's left and right. The plain L is the load bed."])]
-    s.names = [("F X W", "chassis, axles, wheels with outer faces"), ("S E", "sides, pillars inside them"), ("T N B", "windscreen and roof, nose, back"), ("D Z", "doors, mirrors"), ("O Y", "front lid, front luggage tray"), ("L K G", "load bed, its cover, tailgate"), ("C R", "cabin floor, door frame"), ("P Q", "front seats, rear seat"), ("I J M H V", "dashboard, console, screen, steering"), ("A U", "wheel arches, front and rear")]
+    s.names = [("F X W", "chassis, axles, wheels (t: tyre, f: outer face)"), ("S E", "sides, pillars inside them"), ("T N B", "windscreen and roof, nose, back"), ("D Z", "doors, mirrors"), ("O Y", "front lid, front luggage tray"), ("L K G", "load bed, its cover, tailgate"), ("C R", "cabin floor, door frame"), ("P Q", "front seats, rear seat"), ("I J M H V", "dashboard, console, screen, steering"), ("A U", "wheel arches, front and rear")]
     s.steps = [
     ("Chassis and axles", ["F", "X1", "X2"], I(["F", "X10", "X20"], move={"X10": (0, 60, 0), "X20": (0, 60, 0)}), (35, 18), "Glue the chassis F as a closed box. Snip between the small flaps of the axles X. Roll them round a pencil, the way the arrows point, with the printed side out. Glue the last turn. Push them through the chassis, without glue: they must turn."),
-    ("Wheels", wh+wf, I(wh+wf+["X1", "X2"], ["F"], {**{k: (0, 10*g(k), 0) for k in wh}, **{k: (0, 26*g(k), 0) for k in wf}}), (35, 14), "Glue each wheel W as an open cup. Put it on the end of an axle. Fold the flaps of the axle open inside the cup, like a flower, and glue them flat. When it is dry, glue the outer face on: it locks the axle. Leave about 1 mm between wheel and chassis."),
+    ("Wheels", wh+wt+wf, I(wh+wt+wf+["X1", "X2"], ["F"], {**{k: (0, 6*g(k), 0) for k in wh}, **{k: (0, 16*g(k), 0) for k in wt}, **{k: (0, 34*g(k), 0) for k in wf}}), (35, 14), "Roll each tyre strip t round a thick pen, close it to a ring and fold the small flaps in. Glue the disc with the hole on one side, flat on the table. Put this cup on an axle, fold the flaps of the axle open inside it, like a flower, and glue them. Glue the outer face f on last. Leave about 1 mm between wheel and chassis."),
     ("Cabin", cabin, I(cabin, move={"PR": (0, 0, 24), "PL": (0, 0, 24), "V": (12, 0, 4)}), (125, 34), "Fold the long sides of the floor C down. Glue the seats, the dashboard I and the console J as closed boxes, and glue them on the outlines. Fold the screen M double and stand it on the front end of the console. Glue the steering wheel V on its column H, and H on the dashboard, on the left."),
     ("Doors and sides", ["SR", "SL"]+doors, I(["SR", "DR", "ZR", "ER"], move={"DR": (0, 16, 0), "ZR": (0, 28, 0), "ER": (0, -22, 0)}, pose=dict(doorR=35)), (50, 18), "Fold the doors D double and glue them. While the glue is wet, bend both layers at the window line, like the side S. Push the hinge flap through the opening and glue it behind the front edge. Then glue the pillar E inside, over that flap: it makes the frame stiff. Add the mirrors Z."),
     ("Roof, nose and back", ["T", "N", "B"], I(["T", "N", "B"], ["SR", "SL"]+doors, {"T": (0, 0, 28), "N": (-20, 0, 0), "B": (20, 0, 0)}), (35, 22), "Glue the roof T on the top flaps of the sides. Start at the highest point. Glue the nose N in front, over the front flap of T, and the back B behind. The two arms of T rest on the posts of B. All the folds stay sharp."),

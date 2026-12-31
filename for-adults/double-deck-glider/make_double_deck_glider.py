@@ -325,6 +325,8 @@ NAMES = [("A1-A6", "body tubes"), ("J1-J4", "joiners inside the body"), ("D", "s
 EVERY = NOSE+BODY+WB_+WT+TAIL+ENGS
 def paper_note(b): return f"With 80 g paper it is softer and needs only about {b['w']*80/PAPER:.0f} g of clay: always trust the balance test."
 REF, AREA = "front of the wing root", "Wing area"
+PUSH, TOOLS = "so it needs a firm, smooth push", "scissors, craft knife, steel ruler, a pin, and white glue in thin layers"
+CALC = "Calculated for this model (not yet flown)"
 GLIDE = "Expected glide from shoulder height: very roughly 6 to 10 m."
 def main():
     build(); balance(); paint(); b = BAL; I0 = 5
@@ -345,7 +347,7 @@ def main():
             for l in L: y = para(c, 14, y, l, 88) - .8
             y -= 3
         head("Size"); body([SIZE, f"{len(pieces)} parts on {len(plates)} pages. Print every page once. Flying weight about {b['tot']:.0f} g."])
-        head("You need"); body([f"Paper: A4 printing paper, {PAPER} g, for all pages. Nothing else is needed to make it strong.", f"About {b['w']:.0f} g of modelling clay for the nose.", "Tools: scissors, craft knife, steel ruler, a pin, and white glue in thin layers."])
+        head("You need"); body([f"Paper: A4 printing paper, {PAPER} g, for all pages. Nothing else is needed to make it strong.", f"About {b['w']:.0f} g of modelling clay for the nose.", f"Tools: {TOOLS}."])
         head("Before you start"); body(["Print at 'Actual size' / 100%, not 'Fit to page', and check the 5 cm line on each page."] + ([] if colour else ["Colour with pencils, not paint or wet markers: water warps the paper."]) + ["Grey flaps and white parts are hidden inside. The number on a flap names the part it goes into. '< nose side' shows which way is forwards.", "L and R are the pilot's left and right.", paper_note(b)])
         legend(c, 118, 26); c.showPage()
         for p in range(3):
@@ -372,8 +374,8 @@ def main():
         y -= 3; text(c, 14, y, "If it does not fly straight", 13, "Helvetica-Bold", acc); y -= 8
         for a, q in FIX: text(c, 14, y, a, 10, "Helvetica-Bold"); y = para(c, 14, y-5, q, 126, 10, 5) - 3
         picture(c, items(every), (0.01, 89.9), 150, 74, 138, 112, colour, 10)
-        x = 152; text(c, x, 66, "Calculated for this model (not yet flown)", 13, "Helvetica-Bold", acc); y = 59
-        for l in (f"Weight with clay: about {b['tot']:.0f} g with {PAPER} g paper.   {AREA}: {b['S']/100:.0f} square cm.", f"Balance point: {b['xcg']-wing(WB)[0]:.0f} mm behind the {REF}.", f"Gliding speed: about {b['v']:.0f} m/s ({b['v']*3.6:.0f} km/h), so it needs a firm, smooth push.", GLIDE, "Your paper, glue and clay will differ a little, so trust the balance test, not the weight."): y = para(c, x, y, l, 134, 10, 5) - 1.5
+        x = 152; text(c, x, 66, CALC, 13, "Helvetica-Bold", acc); y = 59
+        for l in (f"Weight with clay: about {b['tot']:.0f} g with {PAPER} g paper.   {AREA}: {b['S']/100:.0f} square cm.", f"Balance point: {b['xcg']-wing(WB)[0]:.0f} mm behind the {REF}.", f"Gliding speed: about {b['v']:.0f} m/s ({b['v']*3.6:.0f} km/h), {PUSH}.", GLIDE, "Your paper, glue and clay will differ a little, so trust the balance test, not the weight."): y = para(c, x, y, l, 134, 10, 5) - 1.5
         c.showPage()
         for n, pg in enumerate(plates, I0+1): parts_page(c, TITLE, "Parts", n, total, pg, colour)
         c.save(); export_png(out, HERE / f"png-{tag}")

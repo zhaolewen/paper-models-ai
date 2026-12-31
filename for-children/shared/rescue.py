@@ -12,13 +12,13 @@ def bear(v, x, z, r, s=1):
     e = [fl(v, disc(x+d*r*.75, z+r*.75, r*.38, 16), BROWN) for d in (-1, 1)]
     return e+[fl(v, disc(x, z, r), BROWN)]+[fl(v, disc(x+d*r*.4, z+r*.15, r*.13, 12), DARK) for d in (-1, 1)]+[fl(v, disc(x, z-r*.3, r*.32, 16), CREAM), fl(v, disc(x, z-r*.2, r*.13, 12), DARK)]
 
-def vehicle(file, title, sub, accent, colour, prof, axles, art, order):
-    s = Robot(file=file, title=title, sub=sub, accent=accent, packing=(3., 1.5), order=order); s.axles = axles
+def vehicle(file, title, sub, accent, colour, prof, axles, art, order, cls=Robot, ab=None):
+    s = cls(file=file, title=title, sub=sub, accent=accent, packing=(3., 1.5), order=order); s.axles = axles
     s.joints, s.chains = {}, dict(body=[])
     arch = [fl("side", disc(x, WR, WR+2.5), DARK) for x in axles]
-    s.block("A", "Body", side(prof, -W, W), colour, "body", art+arch, [((x, g*W, WR), H) for x in axles for g in (-1, 1)], h=6)
+    s.block("A", "Body", ab or side(prof, -W, W), colour, "body", art+arch, [((x, g*W, WR), H) for x in axles for g in (-1, 1)], h=6)
     x0, x1 = (f(p[0] for p in prof if p[1] == prof[0][1]) for f in (min, max)); z = prof[0][1]       # the floor flap must not cover the holes: put it on the side wall
-    for y in (-W, W):
+    for y in (-W, W) if s.covered() else ():
         try: s.swap_tab("A", (x0, y, z), (x1, y, z))
         except StopIteration: pass                    # this side is joined by a fold
     assert not s.covered(), s.covered()

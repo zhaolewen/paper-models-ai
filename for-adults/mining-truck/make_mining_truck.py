@@ -18,7 +18,7 @@ TIP = (20, 45)                                            # positions of the dum
 FLOOR = lambda x: 60+12*(x-78)/114                        # underside of the dump body
 def tubex(x0, x1, w, z0, z1): return tuple([(x, -w, z0), (x, w, z0), (x, w, z1), (x, -w, z1)] for x in (x0, x1))
 def pin(a, d=14., h=9.0): t = math.radians(a); return PX-d*math.cos(t)-h*math.sin(t), PZ+d*math.sin(t)-h*math.cos(t)
-def ring(x, z, r, n=12): return [(x+r*math.cos(t), z+r*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]
+def ring(x, z, r, n=48): return [(x+r*math.cos(t), z+r*math.sin(t)) for t in (np.arange(n)+.5)*2*math.pi/n]
 
 def build():
     s = Robot(file="mining-truck", title="Giant Mining Truck", sub="1:75 dump truck with a body that tips, for adults", inspired="Inspired by the Caterpillar 797F. Not made or approved by Caterpillar.", accent="#8A6206", packing=(1.6, 2.), turns=dict(angles=range(0, 360, 90)), order=ORDER)
@@ -31,10 +31,9 @@ def build():
     s.tube("X1", "Axle, front", (AX[0], -34.3, WR), (AX[0], 34.3, WR), D, 70, "body"); s.tube("X2", "Axle, back", (AX[1], -41.8, WR), (AX[1], 41.8, WR), D, 70, "body")
     for g, L in ((1, "R"), (-1, "L")):
         w = "right" if g > 0 else "left"
-        s.wheel("W1"+L, f"Wheel, front {w}", (AX[0], g*33.5, WR), g, WW, WR, 0, DARK, "body", rim(AX[0]))
-        s.wheel("W2"+L, f"Wheel, back {w}", (AX[1], g*41, WR), g, WW, WR, 0, DARK, "body", rim(AX[1]), r0=25)
-        o = lambda r, y: [(AX[1]+r*math.cos(t), g*y, WR+r*math.sin(t)) for t in (np.arange(12)+.5)*math.pi/6]
-        B("W3"+L, f"Inner wheel, {w}", (o(WR, 21.5), o(25, 40.8)), DARK, "body", [], [((AX[1], g*y, WR), H) for y in (21.5, 40.8)], h=4)
+        s.round_wheel("W1"+L, f"Wheel, front {w}", (AX[0], g*33.5, WR), g, WW, WR, DARK, "body", rim(AX[0]), n=28, short="front "+w, h=3.6)
+        s.round_wheel("W2"+L, f"Wheel, back {w}", (AX[1], g*41, WR), g, WW, WR, DARK, "body", rim(AX[1]), n=28, short="back "+w, r0=25, h=3.6)
+        s.round_wheel("W3"+L, f"Inner wheel, {w}", (AX[1], g*21.5, WR), g, 19.1, 25, DARK, "body", (), n=28, short="inner "+w, r0=WR, h=3.6, through=True)
         y = sorted((g*16.2, g*32.5)); B("H"+L, f"Front axle box, {w}", (boxsec(31, 53, *y, 16), boxsec(31, 53, *y, 37.8)), DARK, "body", [], [((AX[0], g*q, WR), H) for q in (16.2, 32.5)], h=4.5)
         y = sorted((g*16.2, g*37)); B("T"+L, f"Tank, {w}", side([(75, 26), (80, 21), (101, 21), (106, 26), (106, 40), (101, 45), (80, 45), (75, 40)], *y), YEL2, "body", [fl("side", R(82, 28, 99, 38), YEL)], h=4.5)
         y = sorted((g*26.2, g*58)); B("B"+L, f"Bumper, {w}", (boxsec(-2, 9.8, *y, 14), boxsec(-2, 9.8, *y, 26)), YEL, "body", [fl("front", R(min(g*46, g*55), 17, max(g*46, g*55), 23), PALE)], h=4.5)
@@ -59,8 +58,8 @@ def build():
         for y in (-11.2, 11.2): x, z = pin(a); s.hole(s.pieces["J"], "J", (x, y, z), PIN)
     kz = lambda x: FLOOR(x)-.2
     B("M", "Keel beam", side([(102, 39.4), (163, 39.4), (168.4, 46), (168.4, kz(168.4)), (102, kz(102))], -9.8, 9.8), YEL2, "tip", [], [((PX, y, PZ), H) for y in (-9.8, 9.8)], h=5)
-    s.tube("X3", "Axle of the dump body", (PX, -12.6, PZ), (PX, 12.6, PZ), D, 70, "body")
-    for g, L in ((1, "R"), (-1, "L")): s.cap("C"+L, "Axle cap", (PX, g*13, PZ), (0, g, 0), 9.5, DARK, "body")
+    s.tube("X3", "Axle of the dump body", (PX, -12.6, PZ), (PX, 12.6, PZ), D, 70, "body", h=4.4)
+    for g, L in ((1, "R"), (-1, "L")): s.cap("C"+L, "Axle cap", (PX, g*13, PZ), (0, g, 0), 8.7, DARK, "body")
     # dump body: floor with double sides, and the front wall with the canopy
     a, b = (78, 192), (56, 64); ztop = lambda x: 97.; pc = Piece("", "x"); f = pc.add([V(a[0], -b[0], FLOOR(a[0])), V(a[0], b[0], FLOOR(a[0])), V(a[1], b[0], FLOOR(a[1])), V(a[1], -b[0], FLOOR(a[1]))])
     xf = lambda z: 78-12*(z-60)/37                       # the front wall leans forward
@@ -83,7 +82,7 @@ def build():
     pc.hinge(f, [q[0], q[3], V(67.6, y0+k*35, 96.6), V(67.6, -y0-k*35, 96.6)], (1, 0, .3), q[0], q[3])
     s.reg("Q", "Lining of the dump body", pc, STEEL, "tip", [ln("top", (x, -80), (x, 80), w=.4, c=GREY1) for x in range(92, 190, 14)])
     s.place(("HR", "F"), ("HL", "F"), ("TR", "F"), ("TL", "F"), ("G", "F"), ("BR", "G"), ("BL", "G"), ("E", "F"), ("D", "E"), ("D", "G"), ("SR", "D"), ("SL", "D"), ("C", "D"), ("K", "D"), ("J", "F"), ("M", "P")); return s
-ORDER = "P N K HR J D CL F HL M W3L W1Rf SL G W2R E CR W1Lf BL W1L TR W2L C X1 Q RF W1R SR W2Rf W2Lf RL X2 BR TL RR W3R X3".split()
+ORDER = "W2Lf W3Rf K W1Rt W2Rf P N HR SL J D X1 F HL RR RL G W3L E CR W3Rt W1Lf M W1L TR C Q SR BR RF W2L W1R BL CL TL X2 X3 W1Rf W3R W1Lt W2Lt W3Lt W3Lf W2R W2Rt".split()
 
 def words(s):
     I = s.items; ev = list(s.pieces); wh = [k for k in ev if k[0] == "W"]; g = lambda k: 1 if "R" in k else -1; sides = lambda K, d: {k: (0, d*g(k), 0) for k in K}
@@ -92,10 +91,10 @@ def words(s):
     s.intro = lambda n, p, colour: [("Size", ["20 cm long, 13 cm wide and 10 cm tall. With the dump body up: 20 cm.", f"{n} parts on {p} pages. Print every page once."]), ("What moves", ["The dump body tips up and stays up at 20 or 45 degrees. All six wheels turn."]),
         ("You need", ["Paper: A4 printing paper, 160 g, for all pages.", "1 toothpick, as the pin that holds the dump body up.", "Tools: scissors, craft knife, steel ruler, white glue and a round pencil to roll the tubes on."]),
         ("Before you start", ["Print at 'Actual size' / 100%, not 'Fit to page', and check the 5 cm line on each page."]+([] if colour else ["Colour with pencils, not paint or wet markers: water warps the paper."])+["Score every fold before you cut. Cut all round holes while the part is still flat. Prick the small pin holes with a toothpick.", "A thin outline with a letter shows where that part is glued on.", "L and R are the driver's left and right."])]
-    s.names = [("F H T", "frame, front axle boxes, tanks"), ("W X", "wheels with their outer faces, tubes"), ("G E B", "radiator, engine, bumpers"), ("D S R", "deck, stairs, railings"), ("C K", "cab, cabinet"), ("CR CL", "round axle caps"), ("P N Q M", "dump body, front wall, lining, keel beam"), ("J", "fork")]
+    s.names = [("F H T", "frame, front axle boxes, tanks"), ("W X", "wheels (t: tyre, f: outer face), tubes"), ("G E B", "radiator, engine, bumpers"), ("D S R", "deck, stairs, railings"), ("C K", "cab, cabinet"), ("CR CL", "round axle caps"), ("P N Q M", "dump body, front wall, lining, keel beam"), ("J", "fork")]
     s.steps = [
     ("Frame, axle boxes and tanks", low+ax, I(low+["X10", "X20"], move={**sides(low[1:], 18), "X10": (0, 90, 0), "X20": (0, 90, 0)}), (35, 18), "Glue the frame F, the axle boxes H and the tanks T as closed boxes. Glue H and T on the frame, on the outlines, hole on hole. Snip between the small flaps of the axles X1 and X2. Roll them round a pencil, the way the arrows point, printed side out, and glue the last turn."),
-    ("Wheels", wh, I(wh+ax, low, {**sides(["W1R", "W1L", "W3R", "W3L"], 12), **sides(["W2R", "W2L", "W1Rf", "W1Lf"], 28), **sides(["W2Rf", "W2Lf"], 46)}), (35, 14), "Push the axles through the frame, without glue. The inner wheels W3 are closed: slide them on the back axle. The other wheels are open cups. Fold the flaps of the axle open inside each cup and glue them flat. Then glue on the outer face. Glue W3 to W2, narrow sides together."),
+    ("Wheels", wh, I(wh+ax, low, {k: (0, (dict(W1=8, W3=4, W2=44)[k[:2]]+dict(t=8, f=22 if k[1] != "3" else 14).get(k[-1], 0))*(1 if k[2] == "R" else -1), 0) for k in wh}), (35, 14), "Roll the tyre strips t to rings and fold their flaps in. Glue the disc with the hole on one side: a cup. Close W3 with its face f, on its narrow side. Push the axles through the frame, without glue. Slide W3 on the back axle. Put on the cups W1 and W2, narrow side of W2 inwards. Fold the flaps of the axle open inside them and glue. Glue the faces f on, and W3 to W2."),
     ("Front and deck", front, I(front, low+wh+ax, {"G": (-14, 0, 0), "BR": (-14, 12, 0), "BL": (-14, -12, 0), "SR": (-26, 12, 0), "SL": (-26, -12, 0), "E": (0, 0, 8), "D": (0, 0, 30)}), (35, 20), "Glue all the parts as closed boxes. Glue the engine E on the frame and the radiator G on its front. Glue the bumpers B beside the radiator. Glue the deck D on the engine and the radiator. The stairs S go between the bumpers and the deck."),
     ("Cab and railings", top, I(top, front+low+wh, {"C": (0, 0, 16), "K": (0, 0, 16), "RF": (-14, 0, 4), "RR": (0, 14, 4), "RL": (0, -14, 4)}), (35, 24), "Glue the cab C and the cabinet K on the deck. The cab stands on the driver's left. Fold the railings double and glue them. Fold their flaps inwards and glue them along the edges of the deck."),
     ("Dump body", tub, I(tub, move={"N": (-26, 0, 8), "Q": (0, 0, 44), "M": (0, 0, -26)}), (35, 26), "Fold the sides of P double and glue them: that makes them stiff. Fold the canopy of N double too. Glue the flaps of N inside the dump body. Then glue the lining Q over the floor, the front wall and the flaps. Glue the keel beam M under the floor, on the outline."),

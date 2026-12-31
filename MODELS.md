@@ -22,6 +22,7 @@ This page is written by `versions.py`. Change the facts there, not here.
 | Pip the Robot | 2 | 4 | only version 1 | - |
 | Zip the Helicopter | 1 | 4 | no | - |
 | Fire Engine | 2 | 4 | only version 1 | - |
+| Little Red Bus | 1 | 4 | no | - |
 | Police Car | 2 | 4 | no | - |
 | Ambulance | 2 | 4 | no | - |
 | Minty Roller (car) | 2 | 4 | no | - |
@@ -46,16 +47,19 @@ This page is written by `versions.py`. Change the facts there, not here.
 | Grand Triumphal Arch | 1 | 4 | no | - |
 | Road Bike | 1 | 4 | no | - |
 | Triathlon Bike | 1 | 4 | no | - |
-| Ladder Truck | 1 | 4 | no | - |
-| Electric Crossover | 2 | 4 | no | - |
-| Giant Mining Truck | 1 | 4 | no | - |
-| Wedge Pickup | 2 | 4 | no | - |
+| Classic Double-Decker | 1 | 4 | no | - |
+| Ladder Truck | 2 | 4 | no | - |
+| Electric Crossover | 3 | 4 | no | - |
+| Christmas Crossover | 1 | 4 | no | - |
+| Giant Mining Truck | 2 | 4 | no | - |
+| Wedge Pickup | 3 | 4 | no | - |
 | Red Supercar | 2 | 4 | no | - |
 | Yellow Supercar | 1 | 2 | no | axles, frames and mirrors are only glued on, without flaps that lock |
 | Attack Helicopter | 1 | 4 | no | - |
 | Nauta (deep-sea robot) | 1 | 4 | no | - |
 | Tricolour Robot (not shared) | 1 | 2 | no | the caps are only glued on the ends of the pegs |
 | Swing-Wing Jet | 1 | 1 | no | grey board inside; the last page must be printed 4 times; half-empty pages; fins only glued on the surface |
+| Long-Wing Glider | 3 | 4 | only version 1 | - |
 | Twin-Tail Glider | 1 | 4 | no | - |
 | Jumbo Glider | 1 | 4 | no | - |
 | Double-Deck Glider | 2 | 4 | only version 1 | - |
